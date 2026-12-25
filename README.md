@@ -20,6 +20,8 @@ DfxWheel は、DSP 音響エンジンに FxSound の DfxDsp を直接移植し�
 
 ---
 
+**下載 / Download / ダウンロード:** [GitHub Releases](https://github.com/Shuh-Taiwan/DfxWheel/releases/latest)
+
 Support / 支持 / サポート: [Ko-fi](https://ko-fi.com/shuhtaiwan)
 
 > 原暫定名稱 DfxPlay，1.1.1 改名為 DfxWheel（套件名稱維持 `com.js.dfxplay`，可覆蓋安裝）。
@@ -244,24 +246,24 @@ Credits: thanks to the FxSound team (fxsound2/fxsound-app) for open-sourcing the
 
 **繁體中文**
 
-- **實機驗證範圍有限**：主要在 Samsung SM-N770F / Android 13 上迭代實測，其他裝置與 Android 版本未廣泛驗證；1.1.3 的卡帶殼色不再染 cover 修復，尚待該裝置覆蓋安裝後確認。
+- **實機驗證範圍有限**：主要在 Samsung SM-N770F / Android 13 上迭代實測，其他裝置與 Android 版本未廣泛驗證。
 - **聲音不宣稱與 Windows 版逐 sample 相同**：引擎相同，但取樣率、聲道處理與移植 shim 可能造成差異。
 - **Flat 不是逐 sample 直通**：Flat（全零）時引擎的 optimizer 永遠在鏈上（含 lookahead delay），所以不是 bit-perfect 直通；要聽原聲請用 Bypass。
 - **預設為等效參數表**：預設值是等效參數表，非直接解析上游 `.fac` 檔案。
 - **部分輔助函數為重新實作**：上游缺失的輔助函數（mth nice-number 等）為重新實作，邊界情況可能與上游略有差異。
-- **debug 簽名 APK 僅供測試**：正式發布需使用 release keystore 簽名。
-- **線上更新需公開 Release**：GitHub 倉庫私人或尚無公開 Release 時，檢查更新會顯示找不到公開版本；下載的更新 APK 必須與已安裝版同一簽名才能覆蓋安裝。
+- **簽名**：Release APK 以固定 release 簽名發布；覆蓋更新需同一簽名，自行建置的 debug 版簽名不同，無法直接覆蓋官方版（需先解除安裝）。
+- **線上更新**：預設手動檢查，不按就不連網；下載的更新 APK 必須與已安裝版同一簽名才能覆蓋安裝。
 - **資料夾瀏覽器看不到未被媒體庫索引的檔案**：`.nomedia` 資料夾或未掃描的檔案不在 MediaStore 裡，瀏覽器看不到；這類檔案可用「加入音檔」（SAF）加入。
 
 **English**
 
-- **Limited on-device verification**: iterated and tested mainly on a Samsung SM-N770F running Android 13; other devices and Android versions have not been broadly verified. The 1.1.3 fix for cassette shell colour dyeing the cover still awaits confirmation after an overwrite install on that device.
+- **Limited on-device verification**: iterated and tested mainly on a Samsung SM-N770F running Android 13; other devices and Android versions have not been broadly verified.
 - **Sound is not claimed to be sample-identical to the Windows version**: the engine is the same, but sample-rate handling, channel handling, and the porting shims may cause differences.
 - **Flat is not sample-identical passthrough**: with Flat (all zeros) the engine's optimizer is always in the chain (including lookahead delay), so it is not bit-perfect passthrough; use Bypass for the original sound.
 - **Presets are an equivalent parameter table**: preset values come from an equivalent parameter table, not from parsing upstream `.fac` files directly.
 - **Some helpers are reimplemented**: auxiliary functions missing upstream (e.g. mth nice-number) were reimplemented; edge cases may differ slightly from upstream.
-- **Debug-signed APKs are for testing only**: official releases require signing with a release keystore.
-- **Online update needs a public release**: while the GitHub repository is private or has no public Release, checking reports that no public release was found; a downloaded update APK must carry the same signature as the installed build to install over it.
+- **Signing**: Release APKs are signed with a fixed release key; an update must carry the same signature to install over the installed build, so a self-built debug APK cannot overwrite the official release (uninstall first).
+- **Online update**: manual by default — no network until you check; a downloaded update APK must carry the same signature as the installed build to install over it.
 - **The folder browser cannot see files missing from the media store**: files under `.nomedia` or not yet scanned are absent from MediaStore and invisible to the browser; add those via "Add audio files" (SAF).
 
 ---
