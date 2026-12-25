@@ -27,12 +27,13 @@ Support / 支持 / サポート: [Ko-fi](https://ko-fi.com/shuhtaiwan)
 
 **截圖 / Screenshots**
 
-<table>
-<tr><td><img src="docs/screenshots/IMG_3178.jpeg" width="220" alt="DfxWheel screenshot"></td><td><img src="docs/screenshots/IMG_3176.jpeg" width="220" alt="DfxWheel screenshot"></td></tr>
-<tr><td><img src="docs/screenshots/IMG_3175.jpeg" width="220" alt="DfxWheel screenshot"></td><td><img src="docs/screenshots/IMG_3177.jpeg" width="220" alt="DfxWheel screenshot"></td></tr>
-<tr><td colspan="2"><img src="docs/screenshots/IMG_3173.jpeg" width="460" alt="DfxWheel screenshot"></td></tr>
-<tr><td><img src="docs/screenshots/IMG_3174.jpeg" width="220" alt="DfxWheel screenshot"></td><td><img src="docs/screenshots/IMG_3172.jpeg" width="220" alt="DfxWheel screenshot"></td></tr>
-</table>
+<img src="docs/screenshots/IMG_3178.jpeg" width="220" alt="DfxWheel screenshot">
+<img src="docs/screenshots/IMG_3176.jpeg" width="220" alt="DfxWheel screenshot">
+<img src="docs/screenshots/IMG_3175.jpeg" width="220" alt="DfxWheel screenshot">
+<img src="docs/screenshots/IMG_3177.jpeg" width="220" alt="DfxWheel screenshot">
+<img src="docs/screenshots/IMG_3173.jpeg" width="220" alt="DfxWheel screenshot">
+<img src="docs/screenshots/IMG_3174.jpeg" width="220" alt="DfxWheel screenshot">
+<img src="docs/screenshots/IMG_3172.jpeg" width="220" alt="DfxWheel screenshot">
 
 ---
 
