@@ -25,8 +25,15 @@ Support / 支持 / サポート: [Ko-fi](https://ko-fi.com/shuhtaiwan)
 > 原暫定名稱 DfxPlay，1.1.1 改名為 DfxWheel（套件名稱維持 `com.js.dfxplay`，可覆蓋安裝）。
 > Renamed from the provisional name DfxPlay to DfxWheel in 1.1.1 (package name stays `com.js.dfxplay`, so it installs over the old version).
 
-> **截圖待補 / Screenshots to come**：實機截圖（直版圓盤、橫版卡帶、等化器、音效頁）將補上於 `docs/`。
-> Real device screenshots (portrait wheel, landscape cassette, EQ and effects pages) will be added under `docs/`.
+**截圖 / Screenshots**
+
+<img src="docs/screenshots/IMG_3172.jpeg" width="220" alt="DfxWheel screenshot">
+<img src="docs/screenshots/IMG_3173.jpeg" width="220" alt="DfxWheel screenshot">
+<img src="docs/screenshots/IMG_3174.jpeg" width="220" alt="DfxWheel screenshot">
+<img src="docs/screenshots/IMG_3175.jpeg" width="220" alt="DfxWheel screenshot">
+<img src="docs/screenshots/IMG_3176.jpeg" width="220" alt="DfxWheel screenshot">
+<img src="docs/screenshots/IMG_3177.jpeg" width="220" alt="DfxWheel screenshot">
+<img src="docs/screenshots/IMG_3178.jpeg" width="220" alt="DfxWheel screenshot">
 
 ---
 
