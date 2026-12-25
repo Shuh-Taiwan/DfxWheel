@@ -270,6 +270,8 @@ public class MainActivity extends Activity {
     private int panelCustomColor = 0;
     private int panelTextColor = COLOR_TEXT;
     private int panelMutedColor = COLOR_MUTED;
+    private int panelResolvedColor = 0xFFF5F5F7;
+    private int wheelResolvedColor = 0xFFE3E4E6;
     private TextView elapsedText;
     private TextView totalText;
     private SeekBar seekBar; // portrait only; landscape seeks by gesture
@@ -1752,8 +1754,8 @@ public class MainActivity extends Activity {
                 dp(40), dp(40), Gravity.START | Gravity.BOTTOM);
         wheelArea.addView(panelColorButton, colorLp);
 
-        // Bypass, lower right, mirroring the colour button. Lit
-        // teal = effects on, dark = effects off (original sound).
+        // Bypass, lower right, mirroring the colour button.
+        // Panel colour = effects on, wheel grey = original sound.
         portraitBypassButton = new Button(this);
         portraitBypassButton.setText("BYPASS");
         portraitBypassButton.setTextSize(8);
@@ -1947,6 +1949,8 @@ public class MainActivity extends Activity {
         panelTextColor = light ? 0xFF1B1C1E : 0xFFF2F2F2;
         panelMutedColor = light ? 0xFF5A5C62 : 0xFFB9BCC2;
         int wheel = light ? shade(panel, 0.90f) : blend(panel, 0xFFFFFFFF, 0.14f);
+        panelResolvedColor = panel;
+        wheelResolvedColor = wheel;
         int center = light ? blend(panel, 0xFFFFFFFF, 0.55f)
                 : shade(panel, 0.82f);
         int ringStroke = light ? 0x33000000 : 0x33FFFFFF;
@@ -2252,6 +2256,17 @@ public class MainActivity extends Activity {
         return page;
     }
 
+    /** Visible back button for EQ/Effects/Settings: returns to the
+     *  Play/Playlist page the page was entered from (eqFxOriginTab),
+     *  same as system back. */
+    private Button makeBackButton() {
+        Button backButton = makeButton("\u2190 "
+                + getString(R.string.btn_back));
+        backButton.setGravity(Gravity.CENTER_VERTICAL);
+        backButton.setOnClickListener(v -> selectTab(eqFxOriginTab));
+        return backButton;
+    }
+
     private View buildEqPage() {
         LinearLayout page = new LinearLayout(this);
         page.setOrientation(LinearLayout.VERTICAL);
@@ -2260,7 +2275,13 @@ public class MainActivity extends Activity {
         LinearLayout header = new LinearLayout(this);
         header.setOrientation(LinearLayout.HORIZONTAL);
         header.setGravity(Gravity.CENTER_VERTICAL);
-        header.addView(makeLabel(getString(R.string.eq_title), COLOR_TEXT, 15));
+        header.addView(makeBackButton());
+        TextView eqTitle = makeLabel(getString(R.string.eq_title), COLOR_TEXT, 15);
+        LinearLayout.LayoutParams eqTitleLp = lp(
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT, 0);
+        eqTitleLp.setMargins(dp(10), 0, 0, 0);
+        header.addView(eqTitle, eqTitleLp);
         View spacer = new View(this);
         header.addView(spacer, lp(0, 1, 1));
         Button resetButton = makeButton(getString(R.string.eq_reset));
@@ -2315,7 +2336,17 @@ public class MainActivity extends Activity {
         page.setOrientation(LinearLayout.VERTICAL);
         page.setPadding(dp(16), dp(8), dp(16), dp(8));
 
-        page.addView(makeLabel(getString(R.string.effects_title), COLOR_TEXT, 15));
+        LinearLayout fxHeader = new LinearLayout(this);
+        fxHeader.setOrientation(LinearLayout.HORIZONTAL);
+        fxHeader.setGravity(Gravity.CENTER_VERTICAL);
+        fxHeader.addView(makeBackButton());
+        TextView fxTitle = makeLabel(getString(R.string.effects_title), COLOR_TEXT, 15);
+        LinearLayout.LayoutParams fxTitleLp = lp(
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT, 0);
+        fxTitleLp.setMargins(dp(10), 0, 0, 0);
+        fxHeader.addView(fxTitle, fxTitleLp);
+        page.addView(fxHeader);
 
         int[] effectLabels = {R.string.effect_fidelity, R.string.effect_ambience,
                 R.string.effect_surround, R.string.effect_dynamic_boost, R.string.effect_bass};
@@ -2452,7 +2483,7 @@ public class MainActivity extends Activity {
             }
         } catch (Exception ignored) {
         }
-        return "1.1.4";
+        return "1.1.6";
     }
 
     private View settingsDivider() {
@@ -2475,10 +2506,19 @@ public class MainActivity extends Activity {
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT));
 
+        // Visible back button (both orientations), shared logic.
+        Button backButton = makeBackButton();
+        page.addView(backButton, lp(dp(120),
+                ViewGroup.LayoutParams.WRAP_CONTENT, 0));
+
         TextView title = makeLabel(getString(R.string.settings_title),
                 COLOR_TEXT, 18);
         title.setTypeface(null, Typeface.BOLD);
-        page.addView(title);
+        LinearLayout.LayoutParams titleLp = lp(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT, 0);
+        titleLp.setMargins(0, dp(12), 0, 0);
+        page.addView(title, titleLp);
 
         // Language (moved here from the playlist page button).
         TextView langLabel = makeLabel(getString(R.string.language_title),
@@ -2591,7 +2631,7 @@ public class MainActivity extends Activity {
         text.setText(getString(R.string.guide_text));
         text.setTextColor(COLOR_TEXT);
         text.setTextSize(14);
-        text.setLineSpacing(0f, 1.25f);
+        text.setLineSpacing(0f, 1.35f);
         text.setPadding(dp(20), dp(12), dp(20), dp(12));
         scroll.addView(text);
         new AlertDialog.Builder(this)
@@ -3846,22 +3886,17 @@ public class MainActivity extends Activity {
             bypassButton.setTextColor(effectsOn ? COLOR_ACCENT : COLOR_TEXT);
         }
         if (portraitBypassButton != null) {
-            // Round button: solid teal fill when effects are on
-            // (processed sound), dark with a muted ring when effects
-            // are off (original sound / Bypass).
+            // Round button: panel colour when effects are on
+            // (processed sound), the click wheel's grey when
+            // effects are off (original sound / Bypass). A muted
+            // ring keeps the disc visible when it matches the
+            // panel; text uses the panel text colour either way.
             GradientDrawable circle = new GradientDrawable();
             circle.setShape(GradientDrawable.OVAL);
-            if (effectsOn) {
-                circle.setColor(COLOR_ACCENT);
-                portraitBypassButton.setTextColor(0xFF0E2A26);
-            } else {
-                // Dark disc on light panels, light disc on dark
-                // panels, so the off state stays readable either way.
-                boolean lightPanel = luminance(panelTextColor) < 0.5f;
-                circle.setColor(lightPanel ? 0xFF2A2B2E : 0xFFE8E8E8);
-                circle.setStroke(Math.max(1, dp(1)), panelMutedColor);
-                portraitBypassButton.setTextColor(panelMutedColor);
-            }
+            circle.setColor(effectsOn
+                    ? panelResolvedColor : wheelResolvedColor);
+            circle.setStroke(Math.max(1, dp(1)), panelMutedColor);
+            portraitBypassButton.setTextColor(panelTextColor);
             portraitBypassButton.setBackground(circle);
             portraitBypassButton.setContentDescription(
                     getString(effectsOn ? R.string.effects_on : R.string.effects_off));
@@ -4025,7 +4060,7 @@ public class MainActivity extends Activity {
             shuffleButton.setShuffleOn(shuffle);
         }
         if (repeatButton != null) {
-            repeatButton.setTextColor(repeatMode != REPEAT_OFF ? COLOR_ACCENT : panelTextColor);
+            repeatButton.setTextColor(panelMutedColor); // grey in every mode
             repeatButton.setTextSize(12);
             repeatButton.setLineSpacing(0f, 0.95f);
             repeatButton.setText((repeatMode == REPEAT_ONE ? "\u21BB\u00B9" : "\u21BB")

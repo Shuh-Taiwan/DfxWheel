@@ -88,6 +88,7 @@
     <string name="import_landing_same_level">Importieren nach: gleiche Ebene wie der gewählte Titel</string>
     <string name="settings_title">Einstellungen</string>
     <string name="btn_ok">OK</string>
+    <string name="btn_back">Zurück</string>
     <string name="update_title">Online-Update</string>
     <string name="update_current_version">Aktuelle Version: %1$s</string>
     <string name="update_mode_manual">Manuelles Update (Standard)</string>
@@ -110,29 +111,5 @@
     <string name="update_install_permission_message">Android braucht Ihre Erlaubnis, damit DfxWheel das heruntergeladene Update installieren darf. Öffnen Sie die Systemeinstellung, erlauben Sie die Installation und kehren Sie hierher zurück.</string>
     <string name="update_open_settings">Systemeinstellung öffnen</string>
     <string name="guide_title">Bedienungsanleitung</string>
-    <string name="guide_text">Musik importieren
-• Audiodateien hinzufügen: einzelne Dateien wählen. Ordner hinzufügen: ganzen Ordner importieren; Ordner werden verschachtelt und lassen sich in der Liste einklappen.
-• Wohin importiert wird, hängt von Ihrer Auswahl ab: Ordner wählen, dann landet der Import darin als Unterordner; Titel wählen, dann auf derselben Ebene; nichts wählen, dann auf der obersten Ebene. Ausgewähltes Element erneut antippen oder auf freie Fläche tippen, um die Auswahl aufzuheben. Der Hinweis über den Schaltflächen zeigt das Ziel.
-• Einmal tippen wählt aus, zweimal tippen spielt ab. Titel oder Ordner lange drücken, um ihn zu entfernen.
-
-Hochformat: Click Wheel
-• Finger auf dem Rad kreisen lassen, um die Lautstärke zu ändern. MENU für die Liste, links/rechts für zurück/weiter, unten oder Mitte für Wiedergabe/Pause antippen.
-• Cover doppelt antippen für Vollbild-Cover; erneut doppelt antippen oder Zurück zum Beenden. Vom Rand wischen wechselt zwischen Wiedergabe und Liste.
-
-Querformat: Kassette
-• Tippen für Wiedergabe/Pause, linke/rechte Hälfte doppelt antippen für zurück/weiter, in der Mitte waagerecht ziehen zum Suchen, lange drücken für das Menü (Seiten und Einstellungen).
-
-Equalizer, Effekte und Bypass
-• 10-Band-EQ und fünf Effekte (Fidelity, Ambience, Surround, Dynamic Boost, Bass) plus Presets. Flat ist kein echtes Durchleiten; für den Originalklang Bypass verwenden. Bypass leuchtet = Effekte an, dunkel = Originalklang.
-• Manueller Titelwechsel blendet 1 Sekunde über; automatisches Weiterschalten nicht.
-
-Wiederholen und Zufall
-• Wiederholen wechselt Aus → Ordner → Alle → Eins. Ordnerwiederholung bleibt im aktuellen importierten Ordnerbaum. Zufall und manuelles Zurück/Weiter folgen demselben Bereich.
-
-Farben
-• Die kleine Paletten-Schaltfläche (unten links, beide Ausrichtungen) öffnet die Farbauswahl: Panelfarbe im Hochformat und Kassettengehäusefarbe im Querformat werden getrennt gespeichert. Auto kehrt zur Telefoneinstellung / zum Standardgehäuse zurück. Das Cover wird nie von der Gehäusefarbe eingefärbt.
-
-Einstellungen und Updates
-• Sprache: Auto folgt dem Gerät, oder eine von 8 Sprachen wählen. Vereinfachtes Chinesisch wird bewusst nicht unterstützt; solche Geräte zeigen in Auto Englisch.
-• Online-Update ist standardmäßig manuell: keine Netzwerkverbindung, bis Sie auf Nach Updates suchen tippen. Sie können auf Prüfung beim Start umstellen, die nur meldet und nie von selbst herunterlädt oder installiert. Die Wiedergabe selbst ist immer offline.</string>
+    <string name="guide_text">Musik importieren\n• Audiodateien hinzufügen: einzelne Dateien wählen. Ordner hinzufügen: ganzen Ordner importieren; Ordner werden verschachtelt und lassen sich in der Liste einklappen.\n• Wohin importiert wird, hängt von Ihrer Auswahl ab: Ordner wählen, dann landet der Import darin als Unterordner; Titel wählen, dann auf derselben Ebene; nichts wählen, dann auf der obersten Ebene. Ausgewähltes Element erneut antippen oder auf freie Fläche tippen, um die Auswahl aufzuheben. Der Hinweis über den Schaltflächen zeigt das Ziel.\n• Einmal tippen wählt aus, zweimal tippen spielt ab. Titel oder Ordner lange drücken, um ihn zu entfernen.\n\nHochformat: Click Wheel\n• Finger auf dem Rad kreisen lassen, um die Lautstärke zu ändern. MENU für die Liste, links/rechts für zurück/weiter, unten oder Mitte für Wiedergabe/Pause antippen.\n• Cover doppelt antippen für Vollbild-Cover; erneut doppelt antippen oder Zurück zum Beenden. Vom Rand wischen wechselt zwischen Wiedergabe und Liste.\n\nQuerformat: Kassette\n• Tippen für Wiedergabe/Pause, linke/rechte Hälfte doppelt antippen für zurück/weiter, in der Mitte waagerecht ziehen zum Suchen, lange drücken für das Menü (Seiten und Einstellungen).\n\nEqualizer, Effekte und Bypass\n• 10-Band-EQ und fünf Effekte (Fidelity, Ambience, Surround, Dynamic Boost, Bass) plus Presets. Flat ist kein echtes Durchleiten; für den Originalklang Bypass verwenden. Bypass in Panelfarbe = Effekte an, Radgrau = Originalklang.\n• Manueller Titelwechsel blendet 1 Sekunde über; automatisches Weiterschalten nicht.\n\nWiederholen und Zufall\n• Wiederholen wechselt Aus → Ordner → Alle → Eins. Ordnerwiederholung bleibt im aktuellen importierten Ordnerbaum. Zufall und manuelles Zurück/Weiter folgen demselben Bereich.\n\nFarben\n• Die kleine Paletten-Schaltfläche (unten links, beide Ausrichtungen) öffnet die Farbauswahl: Panelfarbe im Hochformat und Kassettengehäusefarbe im Querformat werden getrennt gespeichert. Auto kehrt zur Telefoneinstellung / zum Standardgehäuse zurück. Das Cover wird nie von der Gehäusefarbe eingefärbt.\n\nEinstellungen und Updates\n• Sprache: Auto folgt dem Gerät, oder eine von 8 Sprachen wählen. Vereinfachtes Chinesisch wird bewusst nicht unterstützt; solche Geräte zeigen in Auto Englisch.\n• Online-Update ist standardmäßig manuell: keine Netzwerkverbindung, bis Sie auf Nach Updates suchen tippen. Sie können auf Prüfung beim Start umstellen, die nur meldet und nie von selbst herunterlädt oder installiert. Die Wiedergabe selbst ist immer offline.</string>
 </resources>

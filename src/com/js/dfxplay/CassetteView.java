@@ -18,7 +18,7 @@ import android.view.View;
 /**
  * Programmatically drawn cassette for the landscape play page,
  * modelled on the approved preview: dark shell with bevelled edges,
- * handwritten label (file name, C-60 mark, teal stripe), clear
+ * handwritten label (file name, 8964 mark, teal stripe), clear
  * window nearly filled by two large tape packs with white gear hubs.
  * The shell colour is customisable (lower-left palette button on
  * the landscape page, HSV picker): the picked colour drives the
@@ -544,7 +544,7 @@ public class CassetteView extends View {
         canvas.drawRect(rect, paint);
 
         // Handwritten-style title, centred slightly left to leave room
-        // for the C-60 mark on the right. White with shadow over a
+        // for the 8964 mark on the right. White with shadow over a
         // cover, dark ink on the cream label.
         boolean hasArtist = !artist.isEmpty();
         paint.setColor(hasCover ? 0xFFFFFFFF : COLOR_TEXT);
@@ -577,16 +577,18 @@ public class CassetteView extends View {
         }
         paint.clearShadowLayer();
 
-        // C-60 print + teal dot, top-right of the label.
+        // "8964" print at 60% opacity (alpha 0x99) + teal dot,
+        // top-right of the label. Same position/size as the old
+        // C-60 mark; the dot below stays fully opaque.
         paint.setTypeface(Typeface.DEFAULT);
         paint.setTextAlign(Paint.Align.RIGHT);
         paint.setTextSize(labelH * 0.20f);
-        paint.setColor(hasCover ? 0xFFFFFFFF : 0xFF4A4A4A);
+        paint.setColor(hasCover ? 0x99FFFFFF : 0x994A4A4A);
         if (hasCover) {
             paint.setShadowLayer(shellH * 0.010f, 0f, shellH * 0.005f,
-                    0xCC000000);
+                    0x7A000000);
         }
-        canvas.drawText("C-60", labelRight - shellW * 0.025f,
+        canvas.drawText("8964", labelRight - shellW * 0.025f,
                 labelTop + labelH * 0.34f, paint);
         paint.clearShadowLayer();
         paint.setColor(COLOR_ACCENT);

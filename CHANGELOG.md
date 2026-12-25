@@ -6,6 +6,20 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.1.6] - 2026-12-25
+
+### Changed / 變更
+
+- 橫版卡帶右上「C-60」改為「8964」，透明度 60%（位置、字體大小不變，下方小圓點與 NORMAL POSITION 不動）。等化器頁與音效頁上方加可見「← 返回」按鈕（八語，直橫版都有，版面不擠壓滑桿／預設區），回到進入該頁前的播放／清單頁，與系統返回一致（設定頁返回鍵同步改用同一邏輯）。
+  The landscape cassette's top-right "C-60" mark becomes "8964" at 60% opacity (same position and size; the dot below and NORMAL POSITION are unchanged). The Equalizer and Effects pages gain a visible back button at the top (8 languages, both orientations, without squeezing the sliders/presets) returning to the Play/Playlist page they were entered from, same as system back (the Settings back button now shares the same logic).
+
+## [1.1.5] - 2026-12-25
+
+### Changed / 變更
+
+- 使用說明排版修正：一項一行、標題與段落斷行分開（八種語言），不再擠成一整段（換行改用字串跳脫，之前字面換行被 Android 資源壓掉）；對話框可捲動看完。設定頁上方加可見返回鍵（直橫版都有），回到進入設定前的播放／清單頁。換色按鈕 icon 改十二色色環（12 個扇形色塊圍成圓、白分隔線，程式繪製；直版面板與橫版卡帶左下都換）。app icon 換乾淨 play 鍵：粉紫強漸層底（hot pink→deep purple 對角）＋白色 play 三角，adaptive icon（漸層背景＋三角前景，vector/gradient 重繪，無生成圖原檔）。右下 BYPASS 圓鈕：效果開時與面板同色、原聲時用轉盤的灰（文字維持面板文字色可讀，語意不變）。左邊重複模式指示改灰色，所有模式（含「關」）文字與圖示都不再是綠色。
+  User guide formatting fixed: one item per line with headings and paragraphs broken apart in all 8 languages, no longer one dense block (newlines now use string escapes; literal newlines were collapsed by Android resources); the dialog scrolls. Settings gains a visible back button at the top (both orientations) returning to the Play/Playlist page it was entered from. The colour button icon is now a twelve-colour wheel (12 wedge segments with white separators, drawn in code; both portrait panel and landscape cassette lower-left). The app icon is a clean play button: strong pink-to-purple diagonal gradient (hot pink to deep purple) with a centred white play triangle, as an adaptive icon (gradient background + triangle foreground, redrawn as vector/gradient, no generated artwork file). The round Bypass button is panel-coloured when effects are on and click-wheel grey for original sound (panel text colour stays readable, semantics unchanged). The repeat indicator is grey in every mode, including Off -- no more green text or icon.
+
 ## [1.1.4] - 2026-12-25
 
 ### Added / 新增
