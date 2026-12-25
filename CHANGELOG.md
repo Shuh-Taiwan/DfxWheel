@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.1.7] - 2026-12-25
+
+### Changed / 變更
+
+- 版號更新，用來驗證線上更新流程：1.1.6 正式版按「檢查更新」應抓到此版並完成下載安裝。設定頁新增打賞連結按鈕（使用說明下方，八語），點了用瀏覽器開啟 Ko-fi 頁面；使用說明八語同步加一行。
+  Version bump to verify the online update flow: the 1.1.6 release should find this version via Check for updates and complete the download and install. Settings gains a support button below the User guide (8 languages) that opens the Ko-fi page in the browser; the user guide gains a matching line in all 8 languages.
+
 ## [1.1.6] - 2026-12-25
 
 ### Changed / 變更

@@ -16,6 +16,8 @@ debug.keystore
 *.jks
 keystore.properties
 signing.properties
+*keystore-password*.txt
+release-keystore-password.txt
 
 # Local toolchain / 本機工具鏈
 .android-toolchain/

@@ -2483,7 +2483,7 @@ public class MainActivity extends Activity {
             }
         } catch (Exception ignored) {
         }
-        return "1.1.6";
+        return "1.1.7";
     }
 
     private View settingsDivider() {
@@ -2593,6 +2593,22 @@ public class MainActivity extends Activity {
         page.addView(guideButton, lp(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT, 0));
+
+        // Support / donation link (opens Ko-fi in the browser).
+        Button supportButton = makeButton(getString(R.string.support_kofi));
+        supportButton.setOnClickListener(v -> {
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW,
+                        Uri.parse("https://ko-fi.com/shuhtaiwan")));
+            } catch (Exception ignored) {
+                // No browser available; nothing else to do.
+            }
+        });
+        LinearLayout.LayoutParams supportLp = lp(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT, 0);
+        supportLp.setMargins(0, dp(12), 0, 0);
+        page.addView(supportButton, supportLp);
 
         TextView about = makeLabel(getString(R.string.about_engine),
                 COLOR_MUTED, 11);
