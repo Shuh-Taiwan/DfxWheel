@@ -1,0 +1,63 @@
+# DfxWheel .gitignore
+
+# Build outputs / 建置產出
+build/
+out/
+*.apk
+*.aab
+*.idsig
+*.ap_
+*.dex
+*.class
+
+# Signing keys — never commit / 簽名金鑰，永遠不要進版控
+debug.keystore
+*.keystore
+*.jks
+keystore.properties
+signing.properties
+
+# Local toolchain / 本機工具鏈
+.android-toolchain/
+toolchain/
+android-sdk/
+android-ndk*/
+ndk/
+
+# Upstream checkout (reference only; ported code lives in native/) /
+# 上游 checkout（僅供參考；移植後程式碼在 native/）
+upstream/
+
+# Gradle (if introduced later) / Gradle（如日後導入）
+.gradle/
+gradle/wrapper/gradle-wrapper.jar
+local.properties
+
+# Native build intermediates / Native 建置中間檔
+*.o
+*.so
+*.a
+obj/
+libs/
+
+# Release artifacts produced locally (APK + corresponding-source zip
+# are uploaded as GitHub Release attachments, not committed) /
+# 本機產出的發布包（APK 與對應原始碼 zip 上傳為 Release 附件，不進版控）
+*.zip
+SHA256SUMS.txt
+
+# IDE / editor / 編輯器
+.idea/
+*.iml
+.vscode/
+*.swp
+*~
+
+# OS files / 系統檔
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs & temp / 紀錄與暫存
+*.log
+tmp/

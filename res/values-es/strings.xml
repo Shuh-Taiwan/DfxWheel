@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DfxWheel</string>
+    <string name="tab_play">Reproducir</string>
+    <string name="tab_playlist">Lista de reproducción</string>
+    <string name="tab_equalizer">Ecualizador</string>
+    <string name="tab_effects">Efectos</string>
+    <string name="no_track">Ninguna pista seleccionada</string>
+    <string name="btn_previous">Anterior</string>
+    <string name="btn_play">Reproducir</string>
+    <string name="btn_pause">Pausar</string>
+    <string name="btn_stop">Detener</string>
+    <string name="btn_next">Siguiente</string>
+    <string name="btn_shuffle">Aleatorio</string>
+    <string name="btn_repeat">Repetir</string>
+    <string name="repeat_off">Repetición desactivada</string>
+    <string name="repeat_all">Repetir todo</string>
+    <string name="repeat_one">Repetir una</string>
+    <string name="shuffle_on">Aleatorio activado</string>
+    <string name="shuffle_off">Aleatorio desactivado</string>
+    <string name="btn_volume">Volumen</string>
+    <string name="volume_label">Volumen</string>
+    <string name="balance_label">Balance</string>
+    <string name="balance_left">Izquierda</string>
+    <string name="balance_center">Centro</string>
+    <string name="balance_right">Derecha</string>
+    <string name="playlist_add">Añadir archivos de audio</string>
+    <string name="playlist_clear">Vaciar</string>
+    <string name="playlist_empty">La lista está vacía. Toca «Añadir archivos de audio» para añadir pistas.</string>
+    <string name="playlist_remove">Eliminar</string>
+    <string name="eq_title">Ecualizador</string>
+    <string name="eq_reset">Restablecer EQ</string>
+    <string name="effects_title">Efectos</string>
+    <string name="effect_fidelity">Fidelity</string>
+    <string name="effect_ambience">Ambience</string>
+    <string name="effect_surround">Surround</string>
+    <string name="effect_dynamic_boost">Dynamic Boost</string>
+    <string name="effect_bass">Bass</string>
+    <string name="presets_title">Preajustes</string>
+    <string name="preset_flat">Plano</string>
+    <string name="preset_music">Música</string>
+    <string name="preset_movies">Películas</string>
+    <string name="preset_voice">Voz</string>
+    <string name="preset_bass">Graves</string>
+    <string name="preset_custom">Personalizado</string>
+    <string name="preset_save_custom">Guardar personalizado</string>
+    <string name="preset_saved">Preajuste personalizado guardado</string>
+    <string name="bypass_label">Bypass (A/B)</string>
+    <string name="effects_on">Efectos activados: sonido procesado</string>
+    <string name="effects_off">Efectos desactivados: sonido original (Bypass)</string>
+    <string name="language_title">Idioma</string>
+    <string name="language_auto">Automático (seguir el dispositivo)</string>
+    <string name="track_info_format">%1$d Hz · %2$s</string>
+    <string name="channels_mono">Mono</string>
+    <string name="channels_stereo">Estéreo</string>
+    <string name="channels_multi">%1$d canales</string>
+    <string name="error_cannot_play">No se puede reproducir este archivo</string>
+    <string name="error_no_audio_track">No se encontró ninguna pista de audio</string>
+    <string name="error_file_gone">El archivo ya no existe o el permiso ha caducado</string>
+    <string name="msg_added_tracks">Se añadieron %1$d pista(s)</string>
+    <string name="msg_playlist_cleared">Lista vaciada</string>
+    <string name="seek_label">Progreso</string>
+    <string name="about_engine">Motor DSP de FxSound (AGPL-3.0)</string>
+    <string name="playlist_add_folder">Añadir carpeta</string>
+    <string name="msg_no_audio_in_folder">No se encontraron archivos de audio en esa carpeta</string>
+    <string name="repeat_folder">Repetir carpeta</string>
+    <string name="repeat_short_off">No</string>
+    <string name="repeat_short_folder">Carpeta</string>
+    <string name="repeat_short_all">Todo</string>
+    <string name="repeat_short_one">Una</string>
+    <string name="folder_remove_title">Quitar carpeta</string>
+    <string name="folder_remove_message">¿Quitar la carpeta «%1$s» y sus %2$d pista(s) de la lista?</string>
+    <string name="btn_cancel">Cancelar</string>
+    <string name="track_remove_title">Quitar pista</string>
+    <string name="track_remove_message">¿Quitar «%1$s» de la lista?</string>
+    <string name="folder_browser_title">Elegir carpeta</string>
+    <string name="folder_browser_import">Importar esta carpeta</string>
+    <string name="folder_browser_up">Carpeta superior</string>
+    <string name="folder_browser_root">Toda la música</string>
+    <string name="panel_color">Color del panel</string>
+    <string name="panel_color_system">Predeterminado del sistema</string>
+    <string name="wheel_label">Rueda de clic, gira para el volumen</string>
+    <string name="panel_color_auto">Automático</string>
+    <string name="cassette_color">Color del casete</string>
+    <string name="cassette_color_default">Color predeterminado de la carcasa</string>
+    <string name="import_landing_root">Importar a: nivel más externo</string>
+    <string name="import_landing_inside">Importar a: dentro de %1$s</string>
+    <string name="import_landing_same_level">Importar a: mismo nivel que la pista seleccionada</string>
+    <string name="settings_title">Ajustes</string>
+    <string name="btn_ok">Aceptar</string>
+    <string name="update_title">Actualización en línea</string>
+    <string name="update_current_version">Versión actual: %1$s</string>
+    <string name="update_mode_manual">Actualización manual (predeterminado)</string>
+    <string name="update_mode_auto">Comprobar al abrir</string>
+    <string name="update_mode_manual_hint">Sin uso de red hasta tocar Buscar actualizaciones.</string>
+    <string name="update_mode_auto_hint">Comprueba una vez al abrir y solo avisa si hay una versión nueva. Nunca descarga ni instala automáticamente.</string>
+    <string name="update_check">Buscar actualizaciones</string>
+    <string name="update_checking">Buscando actualizaciones…</string>
+    <string name="update_up_to_date">Ya tienes la versión más reciente (%1$s).</string>
+    <string name="update_no_release">Aún no hay una versión pública. El repositorio de GitHub puede seguir privado o sin publicación; inténtalo más tarde.</string>
+    <string name="update_check_failed">La búsqueda de actualizaciones falló. Revisa tu conexión e inténtalo de nuevo.</string>
+    <string name="update_no_apk">Hay una versión nueva, pero no tiene archivo APK para descargar.</string>
+    <string name="update_new_version_title">Nueva versión disponible</string>
+    <string name="update_new_version_message">Versión actual %1$s, última versión %2$s. ¿Descargar e instalar la actualización?</string>
+    <string name="update_download">Descargar</string>
+    <string name="update_later">Más tarde</string>
+    <string name="update_downloading">Descargando actualización…</string>
+    <string name="update_download_failed">La descarga falló. Revisa tu conexión e inténtalo de nuevo.</string>
+    <string name="update_install_permission_title">Permitir instalar actualizaciones</string>
+    <string name="update_install_permission_message">Android necesita tu permiso para que DfxWheel instale la actualización descargada. Abre el ajuste del sistema, permite la instalación y vuelve aquí.</string>
+    <string name="update_open_settings">Abrir ajuste del sistema</string>
+    <string name="guide_title">Guía de uso</string>
+    <string name="guide_text">Importar música
+• Añadir archivos de audio: elige archivos sueltos. Añadir carpeta: importa la carpeta entera; las carpetas se anidan y se pueden contraer en la lista.
+• El destino de la importación depende de tu selección: selecciona una carpeta y la importación entra dentro como subcarpeta; selecciona una pista y queda en el mismo nivel; sin selección, va al nivel más externo. Toca de nuevo el elemento seleccionado, o un espacio vacío, para quitar la selección. El aviso sobre los botones muestra el destino.
+• Un toque selecciona, doble toque reproduce. Mantén pulsada una pista o carpeta para quitarla.
+
+Vertical: rueda de clic
+• Gira el dedo sobre la rueda para cambiar el volumen. Toca MENU para la lista, izquierda/derecha para anterior/siguiente, abajo o el centro para reproducir/pausar.
+• Doble toque en la portada para portada a pantalla completa; doble toque otra vez o Atrás para salir. Desliza desde el borde para cambiar entre Reproducir y Lista.
+
+Horizontal: casete
+• Toca para reproducir/pausar, doble toque en la mitad izquierda/derecha para anterior/siguiente, arrastra en horizontal por el centro para buscar, mantén pulsado para el menú (páginas y Ajustes).
+
+Ecualizador, efectos y Bypass
+• EQ de 10 bandas y cinco efectos (Fidelity, Ambience, Surround, Dynamic Boost, Bass), además de preajustes. Flat no es paso directo real; usa Bypass para el sonido original. Bypass encendido = efectos activos, apagado = sonido original.
+• El cambio manual de pista hace crossfade de 1 segundo; el avance automático no.
+
+Repetir y aleatorio
+• Repetir alterna Apagado → Carpeta → Todo → Una. Repetir carpeta se queda dentro del árbol de la carpeta importada actual. Aleatorio y anterior/siguiente manual siguen el mismo alcance.
+
+Colores
+• El botoncito de paleta (abajo a la izquierda, en ambas orientaciones) abre el selector de color: el color del panel en vertical y el de la carcasa del casete en horizontal se guardan por separado. Automático vuelve al ajuste del teléfono / carcasa predeterminada. La portada nunca se tiñe con el color de la carcasa.
+
+Ajustes y actualizaciones
+• Idioma: Automático sigue el dispositivo, o elige uno de 8 idiomas. El chino simplificado no se admite a propósito; esos dispositivos muestran inglés en Automático.
+• La actualización en línea es manual por defecto: sin red hasta tocar Buscar actualizaciones. Puedes cambiar a comprobar al abrir, que solo avisa y nunca descarga ni instala por sí solo. La reproducción en sí es siempre sin conexión.</string>
+</resources>

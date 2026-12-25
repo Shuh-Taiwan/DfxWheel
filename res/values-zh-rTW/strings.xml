@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DfxWheel</string>
+    <string name="tab_play">播放</string>
+    <string name="tab_playlist">清單</string>
+    <string name="tab_equalizer">等化器</string>
+    <string name="tab_effects">音效</string>
+    <string name="no_track">尚未選取曲目</string>
+    <string name="btn_previous">上一首</string>
+    <string name="btn_play">播放</string>
+    <string name="btn_pause">暫停</string>
+    <string name="btn_stop">停止</string>
+    <string name="btn_next">下一首</string>
+    <string name="btn_shuffle">隨機</string>
+    <string name="btn_repeat">重複</string>
+    <string name="repeat_off">重複關閉</string>
+    <string name="repeat_all">全部重複</string>
+    <string name="repeat_one">單曲重複</string>
+    <string name="shuffle_on">隨機開啟</string>
+    <string name="shuffle_off">隨機關閉</string>
+    <string name="btn_volume">音量</string>
+    <string name="volume_label">音量</string>
+    <string name="balance_label">平衡</string>
+    <string name="balance_left">左</string>
+    <string name="balance_center">中央</string>
+    <string name="balance_right">右</string>
+    <string name="playlist_add">加入音檔</string>
+    <string name="playlist_clear">清空</string>
+    <string name="playlist_empty">清單是空的。點選「加入音檔」加入曲目。</string>
+    <string name="playlist_remove">移除</string>
+    <string name="eq_title">等化器</string>
+    <string name="eq_reset">重置 EQ</string>
+    <string name="effects_title">音效</string>
+    <string name="effect_fidelity">Fidelity</string>
+    <string name="effect_ambience">Ambience</string>
+    <string name="effect_surround">Surround</string>
+    <string name="effect_dynamic_boost">Dynamic Boost</string>
+    <string name="effect_bass">Bass</string>
+    <string name="presets_title">預設</string>
+    <string name="preset_flat">平坦</string>
+    <string name="preset_music">音樂</string>
+    <string name="preset_movies">電影</string>
+    <string name="preset_voice">人聲</string>
+    <string name="preset_bass">低音</string>
+    <string name="preset_custom">自訂</string>
+    <string name="preset_save_custom">儲存自訂</string>
+    <string name="preset_saved">自訂預設已儲存</string>
+    <string name="bypass_label">Bypass (A/B)</string>
+    <string name="effects_on">效果開啟：效果音</string>
+    <string name="effects_off">效果關閉：原聲（Bypass）</string>
+    <string name="language_title">語言</string>
+    <string name="language_auto">自動（跟隨手機）</string>
+    <string name="track_info_format">%1$d Hz · %2$s</string>
+    <string name="channels_mono">單聲道</string>
+    <string name="channels_stereo">立體聲</string>
+    <string name="channels_multi">%1$d 聲道</string>
+    <string name="error_cannot_play">無法播放此檔案</string>
+    <string name="error_no_audio_track">找不到音訊軌</string>
+    <string name="error_file_gone">檔案已不存在或權限已失效</string>
+    <string name="msg_added_tracks">已加入 %1$d 首</string>
+    <string name="msg_playlist_cleared">清單已清空</string>
+    <string name="seek_label">進度</string>
+    <string name="about_engine">DSP 引擎來自 FxSound（AGPL-3.0）</string>
+    <string name="playlist_add_folder">匯入資料夾</string>
+    <string name="msg_no_audio_in_folder">該資料夾找不到音檔</string>
+    <string name="repeat_folder">資料夾重複</string>
+    <string name="repeat_short_off">關</string>
+    <string name="repeat_short_folder">資料夾</string>
+    <string name="repeat_short_all">全部</string>
+    <string name="repeat_short_one">單曲</string>
+    <string name="folder_remove_title">移除資料夾</string>
+    <string name="folder_remove_message">將資料夾「%1$s」與其中 %2$d 首歌從清單移除？</string>
+    <string name="btn_cancel">取消</string>
+    <string name="track_remove_title">刪除檔案</string>
+    <string name="track_remove_message">要把「%1$s」從清單移除嗎？</string>
+    <string name="folder_browser_title">選擇資料夾</string>
+    <string name="folder_browser_import">匯入此資料夾</string>
+    <string name="folder_browser_up">上一層</string>
+    <string name="folder_browser_root">全部音樂</string>
+    <string name="panel_color">面板色彩</string>
+    <string name="panel_color_system">跟隨系統</string>
+    <string name="wheel_label">飛梭圓盤，旋轉調整音量</string>
+    <string name="panel_color_auto">自動</string>
+    <string name="cassette_color">卡帶色彩</string>
+    <string name="cassette_color_default">預設殼色</string>
+    <string name="import_landing_root">匯入到：最外層</string>
+    <string name="import_landing_inside">匯入到：%1$s 裡面</string>
+    <string name="import_landing_same_level">匯入到：與檔案同層</string>
+    <string name="settings_title">設定</string>
+    <string name="btn_ok">確定</string>
+    <string name="update_title">線上更新</string>
+    <string name="update_current_version">目前版本：%1$s</string>
+    <string name="update_mode_manual">手動更新（預設）</string>
+    <string name="update_mode_auto">開啟時自動檢查</string>
+    <string name="update_mode_manual_hint">不按檢查更新就不連網。</string>
+    <string name="update_mode_auto_hint">開啟 app 時檢查一次，有新版才提示；不會自動下載或安裝。</string>
+    <string name="update_check">檢查更新</string>
+    <string name="update_checking">檢查更新中…</string>
+    <string name="update_up_to_date">已是最新版本（%1$s）。</string>
+    <string name="update_no_release">還找不到公開版本。GitHub 倉庫可能仍是私人或尚未發布，請稍後再試。</string>
+    <string name="update_check_failed">檢查更新失敗，請確認網路後再試。</string>
+    <string name="update_no_apk">有新版本，但沒有可下載的 APK 檔案。</string>
+    <string name="update_new_version_title">有新版本</string>
+    <string name="update_new_version_message">目前版本 %1$s，最新版本 %2$s。要下載並安裝更新嗎？</string>
+    <string name="update_download">下載</string>
+    <string name="update_later">稍後</string>
+    <string name="update_downloading">下載更新中…</string>
+    <string name="update_download_failed">下載失敗，請確認網路後再試。</string>
+    <string name="update_install_permission_title">允許安裝更新</string>
+    <string name="update_install_permission_message">Android 需要你允許 DfxWheel 安裝下載好的更新。請開啟系統設定、允許 DfxWheel 安裝，再回到這裡。</string>
+    <string name="update_open_settings">開啟系統設定</string>
+    <string name="guide_title">使用說明</string>
+    <string name="guide_text">匯入音樂
+• 加入音檔：選單一檔案。匯入資料夾：整夾匯入，清單裡巢狀顯示、可收合。
+• 匯入落點看你的選取：選資料夾，匯入進它裡面成為子資料夾；選檔案，跟檔案同層；沒選取，落最外層。再點一次已選取項目或點清單空白處可取消選取；按鈕上方的提示會顯示落點。
+• 單擊只選取，雙擊才播放。長按曲目或資料夾可移除。
+
+直版：click wheel 圓盤
+• 手指在圓盤上畫圓調音量。點 MENU 進清單、左右上一首／下一首、下方或中央播放／暫停。
+• 雙擊 cover 進滿畫面 cover，再雙擊或按返回退出。邊緣滑在播放與清單之間切換。
+
+橫版：卡帶
+• 點一下播放／暫停，雙擊左半／右半上一首／下一首，中段橫向拖曳 seek，長按叫出選單（切頁與設定）。
+
+等化器、音效與 Bypass
+• 10 段 EQ 加五個效果（Fidelity、Ambience、Surround、Dynamic Boost、Bass）和預設。Flat 不是真正的直通，要聽原聲用 Bypass。Bypass 亮＝效果開，暗＝原聲。
+• 手動切歌有 1 秒交叉淡化，自動接歌不淡化。
+
+重複與隨機
+• 重複依序循環：關 → 資料夾 → 全部 → 單曲。資料夾重複只在目前匯入的資料夾樹內。隨機與手動上下首遵守同一範圍。
+
+換色
+• 左下小調色盤鈕（直橫都有）開啟選色器：直版面板色與橫版卡帶殼色分開保存。「自動」回到手機設定／預設殼色。cover 永遠不會被殼色染色。
+
+設定與更新
+• 語言：自動跟隨手機，或手選 8 種語言之一。簡體中文刻意不支援，這類手機在自動模式顯示英文。
+• 線上更新預設手動：不按檢查更新就不連網。可改成開啟時自動檢查，只提示、絕不自行下載或安裝。播放本身永遠離線。</string>
+</resources>

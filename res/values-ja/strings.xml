@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DfxWheel</string>
+    <string name="tab_play">再生</string>
+    <string name="tab_playlist">プレイリスト</string>
+    <string name="tab_equalizer">イコライザー</string>
+    <string name="tab_effects">エフェクト</string>
+    <string name="no_track">曲が選択されていません</string>
+    <string name="btn_previous">前へ</string>
+    <string name="btn_play">再生</string>
+    <string name="btn_pause">一時停止</string>
+    <string name="btn_stop">停止</string>
+    <string name="btn_next">次へ</string>
+    <string name="btn_shuffle">シャッフル</string>
+    <string name="btn_repeat">リピート</string>
+    <string name="repeat_off">リピートオフ</string>
+    <string name="repeat_all">全曲リピート</string>
+    <string name="repeat_one">1曲リピート</string>
+    <string name="shuffle_on">シャッフルオン</string>
+    <string name="shuffle_off">シャッフルオフ</string>
+    <string name="btn_volume">音量</string>
+    <string name="volume_label">音量</string>
+    <string name="balance_label">バランス</string>
+    <string name="balance_left">左</string>
+    <string name="balance_center">中央</string>
+    <string name="balance_right">右</string>
+    <string name="playlist_add">音声ファイルを追加</string>
+    <string name="playlist_clear">クリア</string>
+    <string name="playlist_empty">プレイリストは空です。「音声ファイルを追加」をタップして曲を追加してください。</string>
+    <string name="playlist_remove">削除</string>
+    <string name="eq_title">イコライザー</string>
+    <string name="eq_reset">EQをリセット</string>
+    <string name="effects_title">エフェクト</string>
+    <string name="effect_fidelity">Fidelity</string>
+    <string name="effect_ambience">Ambience</string>
+    <string name="effect_surround">Surround</string>
+    <string name="effect_dynamic_boost">Dynamic Boost</string>
+    <string name="effect_bass">Bass</string>
+    <string name="presets_title">プリセット</string>
+    <string name="preset_flat">フラット</string>
+    <string name="preset_music">音楽</string>
+    <string name="preset_movies">映画</string>
+    <string name="preset_voice">音声</string>
+    <string name="preset_bass">低音</string>
+    <string name="preset_custom">カスタム</string>
+    <string name="preset_save_custom">カスタムを保存</string>
+    <string name="preset_saved">カスタムプリセットを保存しました</string>
+    <string name="bypass_label">Bypass (A/B)</string>
+    <string name="effects_on">エフェクトオン：エフェクト音</string>
+    <string name="effects_off">エフェクトオフ：原音（Bypass）</string>
+    <string name="language_title">言語</string>
+    <string name="language_auto">自動（端末に従う）</string>
+    <string name="track_info_format">%1$d Hz · %2$s</string>
+    <string name="channels_mono">モノラル</string>
+    <string name="channels_stereo">ステレオ</string>
+    <string name="channels_multi">%1$dチャンネル</string>
+    <string name="error_cannot_play">このファイルを再生できません</string>
+    <string name="error_no_audio_track">オーディオトラックが見つかりません</string>
+    <string name="error_file_gone">ファイルが存在しないか、権限が切れています</string>
+    <string name="msg_added_tracks">%1$d曲を追加しました</string>
+    <string name="msg_playlist_cleared">プレイリストをクリアしました</string>
+    <string name="seek_label">再生位置</string>
+    <string name="about_engine">DSPエンジンはFxSound由来です（AGPL-3.0）</string>
+    <string name="playlist_add_folder">フォルダを追加</string>
+    <string name="msg_no_audio_in_folder">そのフォルダに音声ファイルがありません</string>
+    <string name="repeat_folder">フォルダリピート</string>
+    <string name="repeat_short_off">オフ</string>
+    <string name="repeat_short_folder">フォルダ</string>
+    <string name="repeat_short_all">全曲</string>
+    <string name="repeat_short_one">1曲</string>
+    <string name="folder_remove_title">フォルダを削除</string>
+    <string name="folder_remove_message">フォルダ「%1$s」とその中の %2$d 曲をプレイリストから削除しますか？</string>
+    <string name="btn_cancel">キャンセル</string>
+    <string name="track_remove_title">曲を削除</string>
+    <string name="track_remove_message">「%1$s」をプレイリストから削除しますか？</string>
+    <string name="folder_browser_title">フォルダを選択</string>
+    <string name="folder_browser_import">このフォルダを取り込む</string>
+    <string name="folder_browser_up">上の階層へ</string>
+    <string name="folder_browser_root">すべての音楽</string>
+    <string name="panel_color">パネルカラー</string>
+    <string name="panel_color_system">システム既定</string>
+    <string name="wheel_label">クリックホイール、回して音量調整</string>
+    <string name="panel_color_auto">自動</string>
+    <string name="cassette_color">カセットカラー</string>
+    <string name="cassette_color_default">既定のシェルカラー</string>
+    <string name="import_landing_root">インポート先：最上位</string>
+    <string name="import_landing_inside">インポート先：%1$s の中</string>
+    <string name="import_landing_same_level">インポート先：選択した曲と同じ階層</string>
+    <string name="settings_title">設定</string>
+    <string name="btn_ok">OK</string>
+    <string name="update_title">オンライン更新</string>
+    <string name="update_current_version">現在のバージョン：%1$s</string>
+    <string name="update_mode_manual">手動更新（既定）</string>
+    <string name="update_mode_auto">起動時に自動確認</string>
+    <string name="update_mode_manual_hint">「更新を確認」を押すまで通信しません。</string>
+    <string name="update_mode_auto_hint">起動時に一度確認し、新しい版があるときだけ知らせます。自動でダウンロードやインストールはしません。</string>
+    <string name="update_check">更新を確認</string>
+    <string name="update_checking">更新を確認中…</string>
+    <string name="update_up_to_date">最新バージョンです（%1$s）。</string>
+    <string name="update_no_release">公開リリースがまだ見つかりません。GitHub リポジトリが非公開か、まだリリースがない可能性があります。後で再試行してください。</string>
+    <string name="update_check_failed">更新の確認に失敗しました。接続を確認して再試行してください。</string>
+    <string name="update_no_apk">新しいバージョンがありますが、ダウンロードできる APK がありません。</string>
+    <string name="update_new_version_title">新しいバージョンがあります</string>
+    <string name="update_new_version_message">現在のバージョン %1$s、最新バージョン %2$s。ダウンロードしてインストールしますか？</string>
+    <string name="update_download">ダウンロード</string>
+    <string name="update_later">後で</string>
+    <string name="update_downloading">更新をダウンロード中…</string>
+    <string name="update_download_failed">ダウンロードに失敗しました。接続を確認して再試行してください。</string>
+    <string name="update_install_permission_title">更新のインストールを許可</string>
+    <string name="update_install_permission_message">ダウンロードした更新をインストールするには、Android で DfxWheel に許可が必要です。システム設定を開いて許可し、ここに戻ってください。</string>
+    <string name="update_open_settings">システム設定を開く</string>
+    <string name="guide_title">使い方</string>
+    <string name="guide_text">音楽のインポート
+• 音声ファイルを追加：単一ファイルを選択。フォルダを追加：フォルダ全体をインポートし、プレイリストでは階層表示・折りたたみできます。
+• インポート先は選択で決まります。フォルダを選ぶとその中へサブフォルダとして、曲を選ぶと同じ階層へ、何も選ばないと最上位へ入ります。選択中の項目をもう一度タップするか空白をタップすると選択解除。ボタン上のヒントに行き先が表示されます。
+• シングルタップで選択、ダブルタップで再生。曲やフォルダを長押しで削除できます。
+
+縦向き：クリックホイール
+• ホイール上で指を回すと音量が変わります。MENU でプレイリスト、左右で前／次、下または中央で再生／一時停止。
+• カバーをダブルタップで全画面カバー、もう一度ダブルタップか戻るで終了。画面端スワイプで再生とプレイリストを切り替えます。
+
+横向き：カセット
+• タップで再生／一時停止、左半分／右半分をダブルタップで前／次、中央を横ドラッグでシーク、長押しでメニュー（ページと設定）。
+
+イコライザー、エフェクト、Bypass
+• 10 バンド EQ と 5 つのエフェクト（Fidelity、Ambience、Surround、Dynamic Boost、Bass）、プリセット付き。Flat は完全なスルーではありません。原音は Bypass を使ってください。Bypass 点灯＝エフェクト有効、消灯＝原音。
+• 手動の曲切り替えは 1 秒クロスフェード、自動送りではフェードしません。
+
+リピートとシャッフル
+• リピートは オフ → フォルダ → 全曲 → 1曲 の順に切り替わります。フォルダリピートは現在のフォルダツリー内だけです。シャッフルと手動の前／次も同じ範囲に従います。
+
+カラー
+• 左下の小さなパレットボタン（縦横共通）でカラーピッカーを開きます。縦向きのパネル色と横向きのカセット殻色は別々に保存されます。「自動」で端末設定／既定の殻色に戻ります。カバーが殻色に染まることはありません。
+
+設定と更新
+• 言語：自動で端末に合わせるか、8 言語から選べます。簡体字中国語は意図的に未対応で、自動では英語表示になります。
+• オンライン更新の既定は手動です。「更新を確認」を押すまで通信しません。起動時自動確認にも切り替えられますが、知らせるだけで自動ダウンロードやインストールはしません。再生自体は常にオフラインです。</string>
+</resources>

@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DfxWheel</string>
+    <string name="tab_play">재생</string>
+    <string name="tab_playlist">재생 목록</string>
+    <string name="tab_equalizer">이퀄라이저</string>
+    <string name="tab_effects">효과</string>
+    <string name="no_track">선택된 곡이 없습니다</string>
+    <string name="btn_previous">이전</string>
+    <string name="btn_play">재생</string>
+    <string name="btn_pause">일시정지</string>
+    <string name="btn_stop">정지</string>
+    <string name="btn_next">다음</string>
+    <string name="btn_shuffle">셔플</string>
+    <string name="btn_repeat">반복</string>
+    <string name="repeat_off">반복 끄기</string>
+    <string name="repeat_all">전체 반복</string>
+    <string name="repeat_one">한 곡 반복</string>
+    <string name="shuffle_on">셔플 켜기</string>
+    <string name="shuffle_off">셔플 끄기</string>
+    <string name="btn_volume">볼륨</string>
+    <string name="volume_label">볼륨</string>
+    <string name="balance_label">밸런스</string>
+    <string name="balance_left">왼쪽</string>
+    <string name="balance_center">중앙</string>
+    <string name="balance_right">오른쪽</string>
+    <string name="playlist_add">오디오 파일 추가</string>
+    <string name="playlist_clear">비우기</string>
+    <string name="playlist_empty">재생 목록이 비어 있습니다. “오디오 파일 추가”를 눌러 곡을 추가하세요.</string>
+    <string name="playlist_remove">제거</string>
+    <string name="eq_title">이퀄라이저</string>
+    <string name="eq_reset">EQ 초기화</string>
+    <string name="effects_title">효과</string>
+    <string name="effect_fidelity">Fidelity</string>
+    <string name="effect_ambience">Ambience</string>
+    <string name="effect_surround">Surround</string>
+    <string name="effect_dynamic_boost">Dynamic Boost</string>
+    <string name="effect_bass">Bass</string>
+    <string name="presets_title">프리셋</string>
+    <string name="preset_flat">플랫</string>
+    <string name="preset_music">음악</string>
+    <string name="preset_movies">영화</string>
+    <string name="preset_voice">음성</string>
+    <string name="preset_bass">저음</string>
+    <string name="preset_custom">사용자 지정</string>
+    <string name="preset_save_custom">사용자 지정 저장</string>
+    <string name="preset_saved">사용자 지정 프리셋이 저장되었습니다</string>
+    <string name="bypass_label">Bypass (A/B)</string>
+    <string name="effects_on">효과 켜짐: 효과음</string>
+    <string name="effects_off">효과 꺼짐: 원음 (Bypass)</string>
+    <string name="language_title">언어</string>
+    <string name="language_auto">자동(기기 설정 따르기)</string>
+    <string name="track_info_format">%1$d Hz · %2$s</string>
+    <string name="channels_mono">모노</string>
+    <string name="channels_stereo">스테레오</string>
+    <string name="channels_multi">%1$d채널</string>
+    <string name="error_cannot_play">이 파일을 재생할 수 없습니다</string>
+    <string name="error_no_audio_track">오디오 트랙을 찾을 수 없습니다</string>
+    <string name="error_file_gone">파일이 더 이상 존재하지 않거나 권한이 만료되었습니다</string>
+    <string name="msg_added_tracks">%1$d곡이 추가되었습니다</string>
+    <string name="msg_playlist_cleared">재생 목록을 비웠습니다</string>
+    <string name="seek_label">재생 위치</string>
+    <string name="about_engine">DSP 엔진은 FxSound에서 가져왔습니다(AGPL-3.0)</string>
+    <string name="playlist_add_folder">폴더 추가</string>
+    <string name="msg_no_audio_in_folder">해당 폴더에 오디오 파일이 없습니다</string>
+    <string name="repeat_folder">폴더 반복</string>
+    <string name="repeat_short_off">끔</string>
+    <string name="repeat_short_folder">폴더</string>
+    <string name="repeat_short_all">전체</string>
+    <string name="repeat_short_one">한곡</string>
+    <string name="folder_remove_title">폴더 제거</string>
+    <string name="folder_remove_message">폴더 “%1$s”와 그 안의 %2$d곡을 재생 목록에서 제거할까요?</string>
+    <string name="btn_cancel">취소</string>
+    <string name="track_remove_title">곡 삭제</string>
+    <string name="track_remove_message">“%1$s”을(를) 재생목록에서 삭제할까요?</string>
+    <string name="folder_browser_title">폴더 선택</string>
+    <string name="folder_browser_import">이 폴더 가져오기</string>
+    <string name="folder_browser_up">상위 폴더</string>
+    <string name="folder_browser_root">모든 음악</string>
+    <string name="panel_color">패널 색상</string>
+    <string name="panel_color_system">시스템 기본값</string>
+    <string name="wheel_label">클릭 휠, 돌려서 음량 조절</string>
+    <string name="panel_color_auto">자동</string>
+    <string name="cassette_color">카세트 색상</string>
+    <string name="cassette_color_default">기본 셸 색상</string>
+    <string name="import_landing_root">가져오기 위치: 최상위</string>
+    <string name="import_landing_inside">가져오기 위치: %1$s 안</string>
+    <string name="import_landing_same_level">가져오기 위치: 선택한 곡과 같은 단계</string>
+    <string name="settings_title">설정</string>
+    <string name="btn_ok">확인</string>
+    <string name="update_title">온라인 업데이트</string>
+    <string name="update_current_version">현재 버전: %1$s</string>
+    <string name="update_mode_manual">수동 업데이트(기본값)</string>
+    <string name="update_mode_auto">실행 시 자동 확인</string>
+    <string name="update_mode_manual_hint">업데이트 확인을 누르기 전에는 네트워크를 사용하지 않습니다.</string>
+    <string name="update_mode_auto_hint">실행 시 한 번 확인하고 새 버전이 있을 때만 알립니다. 자동으로 다운로드하거나 설치하지 않습니다.</string>
+    <string name="update_check">업데이트 확인</string>
+    <string name="update_checking">업데이트 확인 중…</string>
+    <string name="update_up_to_date">최신 버전입니다(%1$s).</string>
+    <string name="update_no_release">아직 공개 릴리스를 찾을 수 없습니다. GitHub 저장소가 비공개이거나 릴리스가 없을 수 있습니다. 나중에 다시 시도하세요.</string>
+    <string name="update_check_failed">업데이트 확인에 실패했습니다. 연결을 확인하고 다시 시도하세요.</string>
+    <string name="update_no_apk">새 버전이 있지만 다운로드할 APK 파일이 없습니다.</string>
+    <string name="update_new_version_title">새 버전 사용 가능</string>
+    <string name="update_new_version_message">현재 버전 %1$s, 최신 버전 %2$s. 업데이트를 다운로드하고 설치할까요?</string>
+    <string name="update_download">다운로드</string>
+    <string name="update_later">나중에</string>
+    <string name="update_downloading">업데이트 다운로드 중…</string>
+    <string name="update_download_failed">다운로드에 실패했습니다. 연결을 확인하고 다시 시도하세요.</string>
+    <string name="update_install_permission_title">업데이트 설치 허용</string>
+    <string name="update_install_permission_message">다운로드한 업데이트를 설치하려면 Android에서 DfxWheel에 권한을 허용해야 합니다. 시스템 설정을 열어 허용한 뒤 여기로 돌아오세요.</string>
+    <string name="update_open_settings">시스템 설정 열기</string>
+    <string name="guide_title">사용 설명서</string>
+    <string name="guide_text">음악 가져오기
+• 오디오 파일 추가: 개별 파일을 선택합니다. 폴더 추가: 폴더 전체를 가져오며, 목록에서 중첩 표시되고 접을 수 있습니다.
+• 가져오기 위치는 선택에 따라 정해집니다. 폴더를 선택하면 그 안으로 하위 폴더가 되고, 곡을 선택하면 같은 층에, 아무것도 선택하지 않으면 최상위에 들어갑니다. 선택한 항목을 다시 누르거나 빈 곳을 누르면 선택이 해제됩니다. 버튼 위 안내에 위치가 표시됩니다.
+• 한 번 누르면 선택, 두 번 누르면 재생합니다. 곡이나 폴더를 길게 누르면 제거할 수 있습니다.
+
+세로: 클릭 휠
+• 휠 위에서 손가락을 돌리면 볼륨이 바뀝니다. MENU는 목록, 왼쪽/오른쪽은 이전/다음, 아래쪽이나 가운데는 재생/일시정지입니다.
+• 커버를 두 번 누르면 전체 화면 커버, 다시 두 번 누르거나 뒤로 가면 종료됩니다. 가장자리 스와이프로 재생과 목록을 오갑니다.
+
+가로: 카세트
+• 누르면 재생/일시정지, 왼쪽/오른쪽 절반을 두 번 누르면 이전/다음, 가운데를 가로로 끌면 탐색, 길게 누르면 메뉴(페이지와 설정)가 열립니다.
+
+이퀄라이저, 효과, Bypass
+• 10밴드 EQ와 다섯 가지 효과(Fidelity, Ambience, Surround, Dynamic Boost, Bass), 프리셋이 있습니다. Flat은 진짜 패스스루가 아니니 원음은 Bypass를 쓰세요. Bypass가 켜지면 효과 적용, 꺼지면 원음입니다.
+• 수동 곡 전환은 1초 크로스페이드, 자동 다음 곡은 페이드하지 않습니다.
+
+반복과 셔플
+• 반복은 끄기 → 폴더 → 전체 → 한 곡 순서로 바뀝니다. 폴더 반복은 현재 가져온 폴더 트리 안에서만 재생합니다. 셔플과 수동 이전/다음도 같은 범위를 따릅니다.
+
+색상
+• 왼쪽 아래 작은 팔레트 버튼(세로/가로 공통)으로 색상 선택기를 엽니다. 세로 패널 색상과 가로 카세트 껍데기 색상은 따로 저장됩니다. 자동은 휴대폰 설정/기본 껍데기로 돌아갑니다. 커버는 껍데기 색상에 물들지 않습니다.
+
+설정과 업데이트
+• 언어: 자동은 기기를 따르거나 8개 언어 중 하나를 고를 수 있습니다. 간체 중국어는 의도적으로 지원하지 않으며, 자동에서는 영어로 표시됩니다.
+• 온라인 업데이트 기본값은 수동입니다. 업데이트 확인을 누르기 전에는 네트워크를 사용하지 않습니다. 실행 시 자동 확인으로 바꿀 수 있지만 알림만 하고 자동으로 다운로드하거나 설치하지 않습니다. 재생 자체는 항상 오프라인입니다.</string>
+</resources>

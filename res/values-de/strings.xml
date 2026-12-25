@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DfxWheel</string>
+    <string name="tab_play">Wiedergabe</string>
+    <string name="tab_playlist">Wiedergabeliste</string>
+    <string name="tab_equalizer">Equalizer</string>
+    <string name="tab_effects">Effekte</string>
+    <string name="no_track">Kein Titel ausgewählt</string>
+    <string name="btn_previous">Zurück</string>
+    <string name="btn_play">Wiedergabe</string>
+    <string name="btn_pause">Pause</string>
+    <string name="btn_stop">Stopp</string>
+    <string name="btn_next">Weiter</string>
+    <string name="btn_shuffle">Zufällig</string>
+    <string name="btn_repeat">Wiederholen</string>
+    <string name="repeat_off">Wiederholung aus</string>
+    <string name="repeat_all">Alle wiederholen</string>
+    <string name="repeat_one">Einen wiederholen</string>
+    <string name="shuffle_on">Zufällig ein</string>
+    <string name="shuffle_off">Zufällig aus</string>
+    <string name="btn_volume">Lautstärke</string>
+    <string name="volume_label">Lautstärke</string>
+    <string name="balance_label">Balance</string>
+    <string name="balance_left">Links</string>
+    <string name="balance_center">Mitte</string>
+    <string name="balance_right">Rechts</string>
+    <string name="playlist_add">Audiodateien hinzufügen</string>
+    <string name="playlist_clear">Leeren</string>
+    <string name="playlist_empty">Die Wiedergabeliste ist leer. Tippen Sie auf „Audiodateien hinzufügen“, um Titel hinzuzufügen.</string>
+    <string name="playlist_remove">Entfernen</string>
+    <string name="eq_title">Equalizer</string>
+    <string name="eq_reset">EQ zurücksetzen</string>
+    <string name="effects_title">Effekte</string>
+    <string name="effect_fidelity">Fidelity</string>
+    <string name="effect_ambience">Ambience</string>
+    <string name="effect_surround">Surround</string>
+    <string name="effect_dynamic_boost">Dynamic Boost</string>
+    <string name="effect_bass">Bass</string>
+    <string name="presets_title">Presets</string>
+    <string name="preset_flat">Flach</string>
+    <string name="preset_music">Musik</string>
+    <string name="preset_movies">Filme</string>
+    <string name="preset_voice">Stimme</string>
+    <string name="preset_bass">Bass</string>
+    <string name="preset_custom">Benutzerdefiniert</string>
+    <string name="preset_save_custom">Benutzerdefiniert speichern</string>
+    <string name="preset_saved">Benutzerdefiniertes Preset gespeichert</string>
+    <string name="bypass_label">Bypass (A/B)</string>
+    <string name="effects_on">Effekte ein: bearbeiteter Klang</string>
+    <string name="effects_off">Effekte aus: Originalklang (Bypass)</string>
+    <string name="language_title">Sprache</string>
+    <string name="language_auto">Automatisch (Gerät folgen)</string>
+    <string name="track_info_format">%1$d Hz · %2$s</string>
+    <string name="channels_mono">Mono</string>
+    <string name="channels_stereo">Stereo</string>
+    <string name="channels_multi">%1$d Kanäle</string>
+    <string name="error_cannot_play">Diese Datei kann nicht wiedergegeben werden</string>
+    <string name="error_no_audio_track">Keine Audiospur gefunden</string>
+    <string name="error_file_gone">Die Datei existiert nicht mehr oder die Berechtigung ist abgelaufen</string>
+    <string name="msg_added_tracks">%1$d Titel hinzugefügt</string>
+    <string name="msg_playlist_cleared">Wiedergabeliste geleert</string>
+    <string name="seek_label">Fortschritt</string>
+    <string name="about_engine">DSP-Engine von FxSound (AGPL-3.0)</string>
+    <string name="playlist_add_folder">Ordner hinzufügen</string>
+    <string name="msg_no_audio_in_folder">Keine Audiodateien in diesem Ordner gefunden</string>
+    <string name="repeat_folder">Ordner wiederholen</string>
+    <string name="repeat_short_off">Aus</string>
+    <string name="repeat_short_folder">Ordner</string>
+    <string name="repeat_short_all">Alle</string>
+    <string name="repeat_short_one">Eins</string>
+    <string name="folder_remove_title">Ordner entfernen</string>
+    <string name="folder_remove_message">Ordner „%1$s“ und seine %2$d Titel aus der Liste entfernen?</string>
+    <string name="btn_cancel">Abbrechen</string>
+    <string name="track_remove_title">Titel entfernen</string>
+    <string name="track_remove_message">„%1$s“ aus der Wiedergabeliste entfernen?</string>
+    <string name="folder_browser_title">Ordner wählen</string>
+    <string name="folder_browser_import">Diesen Ordner importieren</string>
+    <string name="folder_browser_up">Übergeordneter Ordner</string>
+    <string name="folder_browser_root">Alle Musik</string>
+    <string name="panel_color">Panelfarbe</string>
+    <string name="panel_color_system">Systemstandard</string>
+    <string name="wheel_label">Klickrad, drehen für Lautstärke</string>
+    <string name="panel_color_auto">Automatisch</string>
+    <string name="cassette_color">Kassettenfarbe</string>
+    <string name="cassette_color_default">Standard-Gehäusefarbe</string>
+    <string name="import_landing_root">Importieren nach: oberste Ebene</string>
+    <string name="import_landing_inside">Importieren nach: in %1$s</string>
+    <string name="import_landing_same_level">Importieren nach: gleiche Ebene wie der gewählte Titel</string>
+    <string name="settings_title">Einstellungen</string>
+    <string name="btn_ok">OK</string>
+    <string name="update_title">Online-Update</string>
+    <string name="update_current_version">Aktuelle Version: %1$s</string>
+    <string name="update_mode_manual">Manuelles Update (Standard)</string>
+    <string name="update_mode_auto">Beim Start automatisch prüfen</string>
+    <string name="update_mode_manual_hint">Keine Netzwerkverbindung, bis Sie auf Nach Updates suchen tippen.</string>
+    <string name="update_mode_auto_hint">Prüft einmal beim Start und meldet sich nur bei einer neueren Version. Lädt nie automatisch herunter oder installiert.</string>
+    <string name="update_check">Nach Updates suchen</string>
+    <string name="update_checking">Suche nach Updates…</string>
+    <string name="update_up_to_date">Sie verwenden die neueste Version (%1$s).</string>
+    <string name="update_no_release">Noch keine öffentliche Version gefunden. Das GitHub-Repository ist möglicherweise noch privat oder hat kein Release; bitte später erneut versuchen.</string>
+    <string name="update_check_failed">Updateprüfung fehlgeschlagen. Bitte Verbindung prüfen und erneut versuchen.</string>
+    <string name="update_no_apk">Es gibt eine neuere Version, aber keine APK-Datei zum Herunterladen.</string>
+    <string name="update_new_version_title">Neue Version verfügbar</string>
+    <string name="update_new_version_message">Aktuelle Version %1$s, neueste Version %2$s. Update herunterladen und installieren?</string>
+    <string name="update_download">Herunterladen</string>
+    <string name="update_later">Später</string>
+    <string name="update_downloading">Update wird heruntergeladen…</string>
+    <string name="update_download_failed">Download fehlgeschlagen. Bitte Verbindung prüfen und erneut versuchen.</string>
+    <string name="update_install_permission_title">Installation von Updates erlauben</string>
+    <string name="update_install_permission_message">Android braucht Ihre Erlaubnis, damit DfxWheel das heruntergeladene Update installieren darf. Öffnen Sie die Systemeinstellung, erlauben Sie die Installation und kehren Sie hierher zurück.</string>
+    <string name="update_open_settings">Systemeinstellung öffnen</string>
+    <string name="guide_title">Bedienungsanleitung</string>
+    <string name="guide_text">Musik importieren
+• Audiodateien hinzufügen: einzelne Dateien wählen. Ordner hinzufügen: ganzen Ordner importieren; Ordner werden verschachtelt und lassen sich in der Liste einklappen.
+• Wohin importiert wird, hängt von Ihrer Auswahl ab: Ordner wählen, dann landet der Import darin als Unterordner; Titel wählen, dann auf derselben Ebene; nichts wählen, dann auf der obersten Ebene. Ausgewähltes Element erneut antippen oder auf freie Fläche tippen, um die Auswahl aufzuheben. Der Hinweis über den Schaltflächen zeigt das Ziel.
+• Einmal tippen wählt aus, zweimal tippen spielt ab. Titel oder Ordner lange drücken, um ihn zu entfernen.
+
+Hochformat: Click Wheel
+• Finger auf dem Rad kreisen lassen, um die Lautstärke zu ändern. MENU für die Liste, links/rechts für zurück/weiter, unten oder Mitte für Wiedergabe/Pause antippen.
+• Cover doppelt antippen für Vollbild-Cover; erneut doppelt antippen oder Zurück zum Beenden. Vom Rand wischen wechselt zwischen Wiedergabe und Liste.
+
+Querformat: Kassette
+• Tippen für Wiedergabe/Pause, linke/rechte Hälfte doppelt antippen für zurück/weiter, in der Mitte waagerecht ziehen zum Suchen, lange drücken für das Menü (Seiten und Einstellungen).
+
+Equalizer, Effekte und Bypass
+• 10-Band-EQ und fünf Effekte (Fidelity, Ambience, Surround, Dynamic Boost, Bass) plus Presets. Flat ist kein echtes Durchleiten; für den Originalklang Bypass verwenden. Bypass leuchtet = Effekte an, dunkel = Originalklang.
+• Manueller Titelwechsel blendet 1 Sekunde über; automatisches Weiterschalten nicht.
+
+Wiederholen und Zufall
+• Wiederholen wechselt Aus → Ordner → Alle → Eins. Ordnerwiederholung bleibt im aktuellen importierten Ordnerbaum. Zufall und manuelles Zurück/Weiter folgen demselben Bereich.
+
+Farben
+• Die kleine Paletten-Schaltfläche (unten links, beide Ausrichtungen) öffnet die Farbauswahl: Panelfarbe im Hochformat und Kassettengehäusefarbe im Querformat werden getrennt gespeichert. Auto kehrt zur Telefoneinstellung / zum Standardgehäuse zurück. Das Cover wird nie von der Gehäusefarbe eingefärbt.
+
+Einstellungen und Updates
+• Sprache: Auto folgt dem Gerät, oder eine von 8 Sprachen wählen. Vereinfachtes Chinesisch wird bewusst nicht unterstützt; solche Geräte zeigen in Auto Englisch.
+• Online-Update ist standardmäßig manuell: keine Netzwerkverbindung, bis Sie auf Nach Updates suchen tippen. Sie können auf Prüfung beim Start umstellen, die nur meldet und nie von selbst herunterlädt oder installiert. Die Wiedergabe selbst ist immer offline.</string>
+</resources>

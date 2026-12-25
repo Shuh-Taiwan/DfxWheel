@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- No ActionBar anywhere (design decision: the whole app is
+         full-panel, no title bar, no overflow menu; system bars
+         are hidden immersively on every page). -->
+    <style name="AppTheme" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#1E1F22</item>
+        <item name="android:colorPrimary">#1E1F22</item>
+        <item name="android:colorPrimaryDark">#17181B</item>
+        <item name="android:colorAccent">#35B5A5</item>
+        <item name="android:statusBarColor">#17181B</item>
+        <item name="android:navigationBarColor">#1E1F22</item>
+    </style>
+</resources>

@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DfxWheel</string>
+    <string name="tab_play">Play</string>
+    <string name="tab_playlist">Playlist</string>
+    <string name="tab_equalizer">Equalizer</string>
+    <string name="tab_effects">Effects</string>
+    <string name="no_track">No track selected</string>
+    <string name="btn_previous">Previous</string>
+    <string name="btn_play">Play</string>
+    <string name="btn_pause">Pause</string>
+    <string name="btn_stop">Stop</string>
+    <string name="btn_next">Next</string>
+    <string name="btn_shuffle">Shuffle</string>
+    <string name="btn_repeat">Repeat</string>
+    <string name="repeat_off">Repeat off</string>
+    <string name="repeat_all">Repeat all</string>
+    <string name="repeat_one">Repeat one</string>
+    <string name="shuffle_on">Shuffle on</string>
+    <string name="shuffle_off">Shuffle off</string>
+    <string name="btn_volume">Volume</string>
+    <string name="volume_label">Volume</string>
+    <string name="balance_label">Balance</string>
+    <string name="balance_left">Left</string>
+    <string name="balance_center">Center</string>
+    <string name="balance_right">Right</string>
+    <string name="playlist_add">Add audio files</string>
+    <string name="playlist_clear">Clear</string>
+    <string name="playlist_empty">Playlist is empty. Tap “Add audio files” to add tracks.</string>
+    <string name="playlist_remove">Remove</string>
+    <string name="eq_title">Equalizer</string>
+    <string name="eq_reset">Reset EQ</string>
+    <string name="effects_title">Effects</string>
+    <string name="effect_fidelity">Fidelity</string>
+    <string name="effect_ambience">Ambience</string>
+    <string name="effect_surround">Surround</string>
+    <string name="effect_dynamic_boost">Dynamic Boost</string>
+    <string name="effect_bass">Bass</string>
+    <string name="presets_title">Presets</string>
+    <string name="preset_flat">Flat</string>
+    <string name="preset_music">Music</string>
+    <string name="preset_movies">Movies</string>
+    <string name="preset_voice">Voice</string>
+    <string name="preset_bass">Bass</string>
+    <string name="preset_custom">Custom</string>
+    <string name="preset_save_custom">Save custom</string>
+    <string name="preset_saved">Custom preset saved</string>
+    <string name="bypass_label">Bypass (A/B)</string>
+    <string name="effects_on">Effects on: processed sound</string>
+    <string name="effects_off">Effects off: original sound (Bypass)</string>
+    <string name="language_title">Language</string>
+    <string name="language_auto">Auto (follow device)</string>
+    <string name="track_info_format">%1$d Hz · %2$s</string>
+    <string name="channels_mono">Mono</string>
+    <string name="channels_stereo">Stereo</string>
+    <string name="channels_multi">%1$d channels</string>
+    <string name="error_cannot_play">Cannot play this file</string>
+    <string name="error_no_audio_track">No audio track found</string>
+    <string name="error_file_gone">File no longer exists or permission has expired</string>
+    <string name="msg_added_tracks">Added %1$d track(s)</string>
+    <string name="msg_playlist_cleared">Playlist cleared</string>
+    <string name="seek_label">Progress</string>
+    <string name="about_engine">DSP engine from FxSound (AGPL-3.0)</string>
+    <string name="playlist_add_folder">Add folder</string>
+    <string name="msg_no_audio_in_folder">No audio files found in that folder</string>
+    <string name="repeat_folder">Repeat folder</string>
+    <string name="repeat_short_off">Off</string>
+    <string name="repeat_short_folder">Folder</string>
+    <string name="repeat_short_all">All</string>
+    <string name="repeat_short_one">One</string>
+    <string name="folder_remove_title">Remove folder</string>
+    <string name="folder_remove_message">Remove folder “%1$s” and its %2$d track(s) from the playlist?</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="track_remove_title">Remove track</string>
+    <string name="track_remove_message">Remove “%1$s” from the playlist?</string>
+    <string name="folder_browser_title">Choose folder</string>
+    <string name="folder_browser_import">Import this folder</string>
+    <string name="folder_browser_up">Up one level</string>
+    <string name="folder_browser_root">All music</string>
+    <string name="panel_color">Panel colour</string>
+    <string name="panel_color_system">System default</string>
+    <string name="wheel_label">Click wheel, rotate for volume</string>
+    <string name="panel_color_auto">Auto</string>
+    <string name="cassette_color">Cassette colour</string>
+    <string name="cassette_color_default">Default shell colour</string>
+    <string name="import_landing_root">Import to: outermost level</string>
+    <string name="import_landing_inside">Import to: inside %1$s</string>
+    <string name="import_landing_same_level">Import to: same level as the selected track</string>
+    <string name="settings_title">Settings</string>
+    <string name="btn_ok">OK</string>
+    <string name="update_title">Online update</string>
+    <string name="update_current_version">Current version: %1$s</string>
+    <string name="update_mode_manual">Manual update (default)</string>
+    <string name="update_mode_auto">Auto-check on launch</string>
+    <string name="update_mode_manual_hint">No network use until you tap Check for updates.</string>
+    <string name="update_mode_auto_hint">Checks once on launch and only prompts if a newer version exists. Never downloads or installs automatically.</string>
+    <string name="update_check">Check for updates</string>
+    <string name="update_checking">Checking for updates…</string>
+    <string name="update_up_to_date">You are on the latest version (%1$s).</string>
+    <string name="update_no_release">No public release found yet. The GitHub repository may still be private or have no release; try again later.</string>
+    <string name="update_check_failed">Update check failed. Check your connection and try again.</string>
+    <string name="update_no_apk">A newer version exists, but it has no APK file to download.</string>
+    <string name="update_new_version_title">New version available</string>
+    <string name="update_new_version_message">Current version %1$s, latest version %2$s. Download and install the update?</string>
+    <string name="update_download">Download</string>
+    <string name="update_later">Later</string>
+    <string name="update_downloading">Downloading update…</string>
+    <string name="update_download_failed">Download failed. Check your connection and try again.</string>
+    <string name="update_install_permission_title">Allow installing updates</string>
+    <string name="update_install_permission_message">Android needs your permission for DfxWheel to install the downloaded update. Open the system setting, allow installs from DfxWheel, then return here.</string>
+    <string name="update_open_settings">Open system setting</string>
+    <string name="guide_title">User guide</string>
+    <string name="guide_text">Importing music
+• Add audio files: pick single files. Add folder: import a whole folder; folders nest and can collapse in the playlist.
+• Where an import lands depends on your selection: select a folder and the import goes inside it as a subfolder; select a track and it lands at the same level; select nothing and it lands at the outermost level. Tap the selected item again, or tap empty space, to clear the selection. The hint above the buttons shows the landing spot.
+• Single tap selects, double tap plays. Long-press a track or folder to remove it.
+
+Portrait: click wheel
+• Circle a finger on the wheel to change volume. Tap MENU for the playlist, left/right for previous/next, bottom or centre for play/pause.
+• Double-tap the cover for fullscreen cover; double-tap again or press Back to exit. Edge-swipe switches between Play and Playlist.
+
+Landscape: cassette
+• Tap to play/pause, double-tap left/right half for previous/next, drag horizontally in the middle to seek, long-press for the menu (pages and Settings).
+
+Equalizer, effects and Bypass
+• 10-band EQ and five effects (Fidelity, Ambience, Surround, Dynamic Boost, Bass), plus presets. Flat is not true passthrough; use Bypass for the original sound. Bypass lit means effects on, dim means original sound.
+• Manual track changes crossfade over 1 second; auto-advance does not fade.
+
+Repeat and shuffle
+• Repeat cycles Off → Folder → All → One. Folder repeat stays inside the current imported folder tree. Shuffle and manual previous/next follow the same range.
+
+Colours
+• The small palette button (lower left, both orientations) opens a colour picker: portrait panel colour and landscape cassette shell colour are saved separately. Auto returns to the phone setting / default shell. The cover is never tinted by the shell colour.
+
+Settings and updates
+• Language: Auto follows the device, or pick one of 8 languages. Simplified Chinese is intentionally not supported; those devices show English in Auto.
+• Online update defaults to manual: no network use until you tap Check for updates. You can switch to auto-check on launch, which only prompts and never downloads or installs by itself. Playback itself is always offline.</string>
+</resources>

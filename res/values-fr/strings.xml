@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DfxWheel</string>
+    <string name="tab_play">Lecture</string>
+    <string name="tab_playlist">Liste de lecture</string>
+    <string name="tab_equalizer">Égaliseur</string>
+    <string name="tab_effects">Effets</string>
+    <string name="no_track">Aucun morceau sélectionné</string>
+    <string name="btn_previous">Précédent</string>
+    <string name="btn_play">Lecture</string>
+    <string name="btn_pause">Pause</string>
+    <string name="btn_stop">Arrêt</string>
+    <string name="btn_next">Suivant</string>
+    <string name="btn_shuffle">Aléatoire</string>
+    <string name="btn_repeat">Répéter</string>
+    <string name="repeat_off">Répétition désactivée</string>
+    <string name="repeat_all">Tout répéter</string>
+    <string name="repeat_one">Répéter un morceau</string>
+    <string name="shuffle_on">Aléatoire activé</string>
+    <string name="shuffle_off">Aléatoire désactivé</string>
+    <string name="btn_volume">Volume</string>
+    <string name="volume_label">Volume</string>
+    <string name="balance_label">Balance</string>
+    <string name="balance_left">Gauche</string>
+    <string name="balance_center">Centre</string>
+    <string name="balance_right">Droite</string>
+    <string name="playlist_add">Ajouter des fichiers audio</string>
+    <string name="playlist_clear">Vider</string>
+    <string name="playlist_empty">La liste est vide. Touchez « Ajouter des fichiers audio » pour ajouter des morceaux.</string>
+    <string name="playlist_remove">Retirer</string>
+    <string name="eq_title">Égaliseur</string>
+    <string name="eq_reset">Réinitialiser l\'EQ</string>
+    <string name="effects_title">Effets</string>
+    <string name="effect_fidelity">Fidelity</string>
+    <string name="effect_ambience">Ambience</string>
+    <string name="effect_surround">Surround</string>
+    <string name="effect_dynamic_boost">Dynamic Boost</string>
+    <string name="effect_bass">Bass</string>
+    <string name="presets_title">Préréglages</string>
+    <string name="preset_flat">Plat</string>
+    <string name="preset_music">Musique</string>
+    <string name="preset_movies">Films</string>
+    <string name="preset_voice">Voix</string>
+    <string name="preset_bass">Basses</string>
+    <string name="preset_custom">Personnalisé</string>
+    <string name="preset_save_custom">Enregistrer le personnalisé</string>
+    <string name="preset_saved">Préréglage personnalisé enregistré</string>
+    <string name="bypass_label">Bypass (A/B)</string>
+    <string name="effects_on">Effets activés : son traité</string>
+    <string name="effects_off">Effets désactivés : son d\'origine (Bypass)</string>
+    <string name="language_title">Langue</string>
+    <string name="language_auto">Automatique (suivre l\'appareil)</string>
+    <string name="track_info_format">%1$d Hz · %2$s</string>
+    <string name="channels_mono">Mono</string>
+    <string name="channels_stereo">Stéréo</string>
+    <string name="channels_multi">%1$d canaux</string>
+    <string name="error_cannot_play">Impossible de lire ce fichier</string>
+    <string name="error_no_audio_track">Aucune piste audio trouvée</string>
+    <string name="error_file_gone">Le fichier n\'existe plus ou l\'autorisation a expiré</string>
+    <string name="msg_added_tracks">%1$d morceau(x) ajouté(s)</string>
+    <string name="msg_playlist_cleared">Liste vidée</string>
+    <string name="seek_label">Progression</string>
+    <string name="about_engine">Moteur DSP issu de FxSound (AGPL-3.0)</string>
+    <string name="playlist_add_folder">Ajouter un dossier</string>
+    <string name="msg_no_audio_in_folder">Aucun fichier audio dans ce dossier</string>
+    <string name="repeat_folder">Répéter le dossier</string>
+    <string name="repeat_short_off">Non</string>
+    <string name="repeat_short_folder">Dossier</string>
+    <string name="repeat_short_all">Tout</string>
+    <string name="repeat_short_one">Un</string>
+    <string name="folder_remove_title">Retirer le dossier</string>
+    <string name="folder_remove_message">Retirer le dossier « %1$s » et ses %2$d piste(s) de la liste ?</string>
+    <string name="btn_cancel">Annuler</string>
+    <string name="track_remove_title">Retirer le titre</string>
+    <string name="track_remove_message">Retirer « %1$s » de la liste ?</string>
+    <string name="folder_browser_title">Choisir un dossier</string>
+    <string name="folder_browser_import">Importer ce dossier</string>
+    <string name="folder_browser_up">Dossier parent</string>
+    <string name="folder_browser_root">Toute la musique</string>
+    <string name="panel_color">Couleur du panneau</string>
+    <string name="panel_color_system">Par défaut du système</string>
+    <string name="wheel_label">Molette, tournez pour le volume</string>
+    <string name="panel_color_auto">Automatique</string>
+    <string name="cassette_color">Couleur de la cassette</string>
+    <string name="cassette_color_default">Couleur par défaut du boîtier</string>
+    <string name="import_landing_root">Importer vers : niveau le plus externe</string>
+    <string name="import_landing_inside">Importer vers : dans %1$s</string>
+    <string name="import_landing_same_level">Importer vers : même niveau que le titre sélectionné</string>
+    <string name="settings_title">Réglages</string>
+    <string name="btn_ok">OK</string>
+    <string name="update_title">Mise à jour en ligne</string>
+    <string name="update_current_version">Version actuelle : %1$s</string>
+    <string name="update_mode_manual">Mise à jour manuelle (par défaut)</string>
+    <string name="update_mode_auto">Vérifier au lancement</string>
+    <string name="update_mode_manual_hint">Aucun réseau avant de toucher Vérifier les mises à jour.</string>
+    <string name="update_mode_auto_hint">Vérifie une fois au lancement et signale seulement une version plus récente. Ne télécharge ni n\'installe jamais automatiquement.</string>
+    <string name="update_check">Vérifier les mises à jour</string>
+    <string name="update_checking">Vérification des mises à jour…</string>
+    <string name="update_up_to_date">Vous avez la dernière version (%1$s).</string>
+    <string name="update_no_release">Aucune version publique trouvée pour le moment. Le dépôt GitHub est peut-être encore privé ou sans publication ; réessayez plus tard.</string>
+    <string name="update_check_failed">Échec de la vérification. Vérifiez votre connexion et réessayez.</string>
+    <string name="update_no_apk">Une version plus récente existe, mais sans fichier APK à télécharger.</string>
+    <string name="update_new_version_title">Nouvelle version disponible</string>
+    <string name="update_new_version_message">Version actuelle %1$s, dernière version %2$s. Télécharger et installer la mise à jour ?</string>
+    <string name="update_download">Télécharger</string>
+    <string name="update_later">Plus tard</string>
+    <string name="update_downloading">Téléchargement de la mise à jour…</string>
+    <string name="update_download_failed">Échec du téléchargement. Vérifiez votre connexion et réessayez.</string>
+    <string name="update_install_permission_title">Autoriser l\'installation des mises à jour</string>
+    <string name="update_install_permission_message">Android a besoin de votre autorisation pour que DfxWheel installe la mise à jour téléchargée. Ouvrez le réglage système, autorisez l\'installation, puis revenez ici.</string>
+    <string name="update_open_settings">Ouvrir le réglage système</string>
+    <string name="guide_title">Guide d\'utilisation</string>
+    <string name="guide_text">Importer de la musique
+• Ajouter des fichiers audio : choisissez des fichiers seuls. Ajouter un dossier : importe tout le dossier ; les dossiers s\'imbriquent et peuvent se replier dans la liste.
+• La destination de l\'import dépend de votre sélection : sélectionnez un dossier et l\'import entre dedans comme sous-dossier ; sélectionnez un titre et il arrive au même niveau ; sans sélection, il va au niveau le plus externe. Touchez à nouveau l\'élément sélectionné, ou un espace vide, pour effacer la sélection. L\'indication au-dessus des boutons montre la destination.
+• Un toucher sélectionne, un double toucher lit. Appui long sur un titre ou un dossier pour le retirer.
+
+Portrait : molette cliquable
+• Faites tourner le doigt sur la molette pour le volume. Touchez MENU pour la liste, gauche/droite pour précédent/suivant, bas ou centre pour lecture/pause.
+• Double toucher sur la pochette pour la pochette plein écran ; double toucher à nouveau ou Retour pour sortir. Balayez depuis le bord pour passer entre Lecture et Liste.
+
+Paysage : cassette
+• Touchez pour lecture/pause, double toucher moitié gauche/droite pour précédent/suivant, glissez horizontalement au centre pour chercher, appui long pour le menu (pages et Réglages).
+
+Égaliseur, effets et Bypass
+• EQ 10 bandes et cinq effets (Fidelity, Ambience, Surround, Dynamic Boost, Bass), plus des préréglages. Flat n\'est pas un vrai passage direct ; utilisez Bypass pour le son d\'origine. Bypass allumé = effets actifs, éteint = son d\'origine.
+• Le changement manuel de titre fait un fondu enchaîné d\'1 seconde ; l\'avance automatique non.
+
+Répétition et aléatoire
+• La répétition alterne Arrêt → Dossier → Tout → Un. Répéter le dossier reste dans l\'arborescence du dossier importé actuel. Aléatoire et précédent/suivant manuel suivent la même portée.
+
+Couleurs
+• Le petit bouton palette (en bas à gauche, dans les deux orientations) ouvre le sélecteur de couleur : la couleur du panneau en portrait et celle du boîtier cassette en paysage sont enregistrées séparément. Auto revient au réglage du téléphone / boîtier par défaut. La pochette n\'est jamais teintée par la couleur du boîtier.
+
+Réglages et mises à jour
+• Langue : Auto suit l\'appareil, ou choisissez l\'une des 8 langues. Le chinois simplifié n\'est volontairement pas pris en charge ; ces appareils affichent l\'anglais en Auto.
+• La mise à jour en ligne est manuelle par défaut : aucun réseau avant de toucher Vérifier les mises à jour. Vous pouvez passer à la vérification au lancement, qui signale seulement et ne télécharge ni n\'installe jamais seule. La lecture elle-même est toujours hors ligne.</string>
+</resources>

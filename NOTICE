@@ -1,0 +1,119 @@
+DfxWheel (renamed from the provisional name DfxPlay in 1.1.1)
+Copyright (C) 2026 the DfxWheel contributors
+
+This product includes software developed by the FxSound project
+(fxsound2/fxsound-app).
+
+================================================================
+Upstream origin / 上游來源
+================================================================
+
+The DSP engine in this project is a direct port of the `dsp/`
+module (DfxDsp) from FxSound:
+
+  Upstream project : fxsound2/fxsound-app
+  Ported scope     : dsp/ module (DfxDsp) only
+  Upstream commit  : 576eb5d38895af236d7cc6e7fc8fd3f79a3be012
+
+Only the dsp/ module was ported. The Windows GUI, JUCE-based
+components, and the virtual audio driver were NOT ported.
+
+本專案的 DSP 引擎直接移植自 FxSound 的 dsp/ 模組（DfxDsp），
+上游 commit 如上。只搬 dsp/，不搬 Windows GUI / JUCE / 虛擬驅動。
+
+================================================================
+License / 授權
+================================================================
+
+The upstream DfxDsp code is licensed under the GNU Affero General
+Public License version 3 (AGPL-3.0). As a derivative work, this
+entire project is distributed under AGPL-3.0. See the LICENSE
+file in the project root for the full license text.
+
+上游 DfxDsp 為 AGPL-3.0；本專案為其衍生作品，整個專案以
+AGPL-3.0 發布。完整授權條文見專案根目錄的 LICENSE。
+
+================================================================
+Trademark / 商標
+================================================================
+
+The project name "DfxWheel" (provisional name DfxPlay until 1.1.1) was chosen to
+avoid the FxSound trademark. "FxSound" is a trademark of its
+respective owner. This project is not affiliated with, endorsed
+by, or sponsored by FxSound; the name is mentioned only to credit
+the origin of the DSP engine.
+
+「DfxWheel」（1.1.1 前暫定名稱 DfxPlay）刻意避開 FxSound 商標。「FxSound」為其
+權利人之商標；本專案與 FxSound 官方無隸屬、背書或贊助關係，
+提及僅為註明引擎來源。
+
+================================================================
+Modifications made during the port / 移植修改
+================================================================
+
+The following changes were made to the upstream dsp/ code (and
+supporting code) to build and run on Android (arm64-v8a, LP64,
+POSIX/clang toolchain). No changes were made to the DSP
+algorithms themselves beyond what is listed here.
+
+移植至 Android（arm64-v8a、LP64、POSIX/clang）時對上游 dsp/
+程式碼所做的修改如下；除下列項目外，未更動 DSP 演算法本身。
+
+1. Windows shim layer
+   - Registry access replaced with an in-memory map.
+   - File helper functions reimplemented for POSIX/Android.
+   - MessageBox and similar UI calls turned into no-ops.
+   （registry 改 in-memory map、file helpers、MessageBox no-op 等）
+
+2. LP64 fixes
+   - `long` fields in DSP parameter structs changed to `int`
+     (Windows LLP64 vs. Android LP64 size difference).
+   - Float bit-pattern passing adjusted for LP64.
+   - Stereo flag reading fixed for the LP64 layout.
+   （DSP 參數 struct 的 long 欄位改 int、float bits 傳遞、
+     stereo flag 讀取）
+
+3. swprintf format fix
+   - `%s` changed to `%ls` in swprintf calls, due to the semantic
+     difference between MSVC and POSIX wide-string formatting.
+   （swprintf %s→%ls，MSVC 與 POSIX 語意差異）
+
+4. Include path fixes
+   - Case-sensitivity fixes in include paths.
+   - Backslash path separators changed to forward slashes.
+   （include 路徑大小寫與反斜線修正）
+
+5. swprintf buffer size
+   - Buffer size argument added to swprintf calls that lacked it
+     (POSIX requires the size argument). The size is the actual
+     destination buffer size (sizeof-based for arrays, allocation
+     length for heap copies), not a fixed constant.
+   （swprintf 補 buffer 大小參數，數值為實際 buffer 大小）
+
+6. Header guard adjustments
+   - Include guards in DfxSdk.h and slout.h adjusted.
+   （DfxSdk.h / slout.h guard 調整）
+
+7. Uninitialized field fix
+   - Uninitialized fields in the DfxDspPrivate constructor fixed.
+   （DfxDspPrivate 建構子未初始化欄位修正）
+
+8. Reimplemented helper functions
+   - Helper functions missing from the upstream release (mth
+     nice-number and related mth/pstr helpers) were reimplemented
+     from their observable behavior. Edge cases may differ
+     slightly from upstream.
+   （mth / pstr 輔助函數重新實作；邊界情況可能與上游略有差異）
+
+9. Legacy stubs
+   - Legacy PWAV / multimedia entry points stubbed out.
+   （legacy PWAV / multimedia stub）
+
+================================================================
+Presets note / 預設說明
+================================================================
+
+Preset values in this project are an equivalent parameter table;
+they are not produced by parsing upstream .fac files directly.
+
+本專案預設值為等效參數表，非直接解析上游 .fac 檔案。
