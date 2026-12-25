@@ -2690,6 +2690,22 @@ public class MainActivity extends Activity {
         supportLp.setMargins(0, dp(12), 0, 0);
         page.addView(supportButton, supportLp);
 
+        // GitHub project page link (opens in the browser).
+        Button githubButton = makeButton(getString(R.string.github_project));
+        githubButton.setOnClickListener(v -> {
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW,
+                        Uri.parse("https://github.com/Shuh-Taiwan/DfxWheel")));
+            } catch (Exception ignored) {
+                // No browser available; nothing else to do.
+            }
+        });
+        LinearLayout.LayoutParams githubLp = lp(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT, 0);
+        githubLp.setMargins(0, dp(12), 0, 0);
+        page.addView(githubButton, githubLp);
+
         TextView about = makeLabel(getString(R.string.about_engine),
                 COLOR_MUTED, 11);
         LinearLayout.LayoutParams aboutLp = lp(
