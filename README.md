@@ -75,7 +75,7 @@ Targets Android 13 on arm64-v8a; minSdk 26, targetSdk 33. Orientation auto-rotat
 
 **繁體中文**
 
-- **播放清單**：透過 SAF 多選音檔、或整個資料夾一次匯入（含子資料夾，依路徑排序）；匯入的資料夾以資料夾形式呈現（可收合/展開、子資料夾巢狀、長按標題確認後移除整夾），散檔直接列；單擊只選取、快點兩下才播放（捲動不誤觸），長按單曲確認後移除，清空清單，並記住上次清單。匯入落點看選取狀態：選取資料夾時新項目匯入進它裡面成為子資料夾，選取檔案時落在跟檔案同層（散檔為最外層），無選取落在最外層；再點一次已選取項目或點清單空白處取消選取（回到最外層同級匯入），匯入按鈕上方有落點提示行（「匯入到：X 裡面」／「匯入到：與檔案同層」／「匯入到：最外層」）隨選取即時更新；匯入瀏覽器記住位置的上一層，下次打開停在那裡（同級資料夾直接可見，單檔與資料夾同一套判定，不跳框猜測）；同落點相同檔案不重複加。
+- **播放清單**：透過 SAF 多選音檔、或整個資料夾一次匯入（含子資料夾，依路徑排序）；匯入的資料夾以資料夾形式呈現（可收合/展開、子資料夾巢狀、長按標題確認後移除整夾），散檔直接列；單擊只選取、快點兩下才播放（捲動不誤觸），長按單曲上下拖曳換順序（限同一資料夾內、散檔在散檔區內，順序會記住），長按不動放開確認後移除，清空清單，並記住上次清單。匯入落點看選取狀態：選取資料夾時新項目匯入進它裡面成為子資料夾，選取檔案時落在跟檔案同層（散檔為最外層），無選取落在最外層；再點一次已選取項目或點清單空白處取消選取（回到最外層同級匯入），匯入按鈕上方有落點提示行（「匯入到：X 裡面」／「匯入到：與檔案同層」／「匯入到：最外層」）隨選取即時更新；匯入瀏覽器記住位置的上一層，下次打開停在那裡（同級資料夾直接可見，單檔與資料夾同一套判定，不跳框猜測）；同落點相同檔案不重複加。
 - **播放控制**：上一首 / 下一首 / 播放 / 暫停；手動切歌（上下首、清單雙擊、橫版雙擊）有 1 秒交叉淡化（舊歌漸弱、新歌同時漸入重疊混音後進 DSP，取樣率不同自動重採樣對齊；自動接歌、單曲重複、seek、暫停恢復不淡化）；播完自動下一首；隨機播放（鈕以圖形分辨開關：直雙箭頭＝關、交叉箭頭＝開，不變色）；重複模式四段循環（關 / 資料夾 / 全部 / 單曲），資料夾重複只在目前歌所屬的整棵匯入資料夾樹內循環（散檔自成一組），全部重複含資料夾內的歌。
 - **進度與時間**：直版 seek 進度條與播放時間顯示；橫版展示頁橫向拖動 seek（顯示目標時間）。
 - **音量與平衡**：app 內增益（不動系統音量）與左右平衡，滑桿在音效頁下方；直版圓盤手指畫圓旋轉調音量，與滑桿同步（右側上下滑調音量已移除，右邊緣只切頁）。
@@ -88,7 +88,7 @@ Targets Android 13 on arm64-v8a; minSdk 26, targetSdk 33. Orientation auto-rotat
 
 **English**
 
-- **Playlist**: multi-select audio files via SAF, or import a whole folder at once (subfolders included, sorted by path); imported folders are shown as folders (collapsible, nested subfolders, long-press a header to remove the whole folder after confirmation), loose tracks listed directly; single tap only selects, double-tap plays (scrolling never misfires), long-press a track to remove it after confirmation, clear the list; the last playlist is remembered. Import landing follows the selection: with a folder selected the new item goes inside it as a subfolder, with a track selected it lands at the track's own level (outermost for a loose track), with no selection at the outermost level; tapping the selected item again or tapping the list's empty area deselects (back to outermost, same-level import), and a landing hint line above the import buttons ("Import to: inside X" / "same level as the selected track" / "outermost level") updates with the selection; the import browser reopens one level above its last directory so sibling folders are visible at once (same rule for files and folders, no dialog guessing); the same file at the same landing is not added twice.
+- **Playlist**: multi-select audio files via SAF, or import a whole folder at once (subfolders included, sorted by path); imported folders are shown as folders (collapsible, nested subfolders, long-press a header to remove the whole folder after confirmation), loose tracks listed directly; single tap only selects, double-tap plays (scrolling never misfires), long-press a track and drag to reorder it within its folder (loose tracks among loose tracks; the order is remembered), long-press and release without moving to remove it after confirmation, clear the list; the last playlist is remembered. Import landing follows the selection: with a folder selected the new item goes inside it as a subfolder, with a track selected it lands at the track's own level (outermost for a loose track), with no selection at the outermost level; tapping the selected item again or tapping the list's empty area deselects (back to outermost, same-level import), and a landing hint line above the import buttons ("Import to: inside X" / "same level as the selected track" / "outermost level") updates with the selection; the import browser reopens one level above its last directory so sibling folders are visible at once (same rule for files and folders, no dialog guessing); the same file at the same landing is not added twice.
 - **Playback controls**: previous / next / play / pause; manual track switches (prev/next, playlist double-tap, landscape double-tap) crossfade over 1 second (old track fades out while the new one fades in, mixed before the DSP, resampled when sample rates differ; auto-advance, repeat-one, seek and pause/resume do not fade); auto-advance to the next track; shuffle (button state by shape: straight arrows = off, crossed arrows = on, same colour); four-step repeat (off / folder / all / one) -- folder repeat stays inside the current track's whole imported folder tree (loose tracks are their own group), repeat-all includes folder tracks.
 - **Progress & time**: seek bar with playback time in portrait; horizontal drag to seek (with target-time hint) on the landscape display page.
 - **Volume & balance**: in-app gain (does not touch system volume) and left/right balance, sliders at the bottom of the Effects page; circling a finger on the portrait wheel adjusts volume, synced with the slider (the old right-side vertical volume swipe is gone; the right edge only pages).
@@ -162,7 +162,7 @@ The UI supports 8 languages: Traditional Chinese, English, Japanese, Brazilian P
 2. 快點清單中的曲目兩下開始播放（單擊只選取）。直版播放頁上半螢幕 seek、下半圓盤旋轉調音量與點按控制；橫版展示頁點一下播放/暫停、點兩下左右半上一首/下一首、橫拖 seek、長按選單。
 3. 音量與左右平衡在「音效」頁下方滑桿調整。
 4. 用清單頁下方按鈕到「等化器」頁調整 10 段 EQ；到「音效」頁調整五個效果、套用預設；按系統返回回到進入前的播放／清單頁。Bypass A/B 對比可直接按直版播放頁右邊的圓鈕，或音效頁的 Bypass 鈕。
-5. 語言、線上更新與使用說明在清單頁右下「設定」裡（橫版長按選單亦同）；語言預設自動跟隨手機，線上更新預設手動。清單中長按曲目或資料夾，確認後移除。
+5. 語言、線上更新與使用說明在清單頁右下「設定」裡（橫版長按選單亦同）；語言預設自動跟隨手機，線上更新預設手動。清單中長按單曲上下拖曳換順序，長按不動放開或長按資料夾，確認後移除。
 
 **English**
 
@@ -170,7 +170,7 @@ The UI supports 8 languages: Traditional Chinese, English, Japanese, Brazilian P
 2. Double-tap a track to play it (single tap only selects). Portrait has a control row and seek bar; landscape is a display page -- tap for play/pause, double-tap left/right for previous/next, drag to seek, long-press for the menu.
 3. Volume and balance sliders are at the bottom of the Effects page.
 4. Use the buttons below the Playlist to reach the EQ page for the 10-band EQ and the Effects page for the five effects and presets; system back returns to the Play/Playlist page you came from. For Bypass A/B, tap the round button on the portrait play page or the Bypass button on the Effects page.
-5. Language, online update and the user guide live under Settings (lower-right Playlist button, or the landscape long-press menu); language defaults to following the system, online update defaults to manual. Long-press a playlist track or folder to remove it after confirmation.
+5. Language, online update and the user guide live under Settings (lower-right Playlist button, or the landscape long-press menu); language defaults to following the system, online update defaults to manual. Long-press a playlist track and drag to reorder it; long-press and release without moving, or long-press a folder, to remove after confirmation.
 
 ---
 

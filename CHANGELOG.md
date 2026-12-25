@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.1.8] - 2026-12-25
+
+### Added / 新增
+
+- 播放清單長按單曲可上下拖曳換順序：長按住一首歌上下拖，列跟著手指移動、其他列讓位，放開落在新位置；限同一資料夾內（散檔在散檔區內），不跨資料夾。順序會記住，播放中曲目跟著歌走不跟位置。長按不動直接放開維持原行為：確認後移除單曲；長按資料夾標題移除整夾不變。使用說明八語同步更新。
+  Long-press a playlist track and drag it up or down to reorder it: the row follows your finger, other rows shift aside, and releasing drops it in place. Reordering stays within the track's own folder (loose tracks among loose tracks) and never crosses into another folder. The new order is remembered, and the playing track follows the song, not the position. Long-pressing and releasing without moving keeps the old behaviour (remove the track after confirmation); long-pressing a folder header still removes the folder. User guide updated in all 8 languages.
+
 ## [1.1.7] - 2026-12-25
 
 ### Changed / 變更

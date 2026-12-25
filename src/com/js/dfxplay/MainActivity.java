@@ -175,6 +175,9 @@ public class MainActivity extends Activity {
         final String groupId;
         final String groupName;
         final String relPath;
+        // Manual drag-reorder position inside its folder (-1 =
+        // never reordered; folder tracks then sort by relPath).
+        int sortOrder = -1;
 
         Track(Uri uri, String name) {
             this(uri, name, "", "", name);
@@ -313,6 +316,20 @@ public class MainActivity extends Activity {
     private String selTrackKey = ""; // documentKey of selected track
     private int lastTapTrackIndex = -1;
     private long lastTapTrackTime = 0;
+    // Long-press drag-reorder state (playlist). Long-press a track
+    // and move: drag it within its own folder block (loose tracks
+    // within their contiguous loose block). Long-press and release
+    // without moving keeps the old delete confirmation.
+    private boolean dragArmed = false;    // long-press fired on a track
+    private boolean dragMoved = false;    // finger moved past threshold
+    private boolean dragConsumeUp = false; // header long-press fired
+    private int dragRowPos = -1;
+    private int dragTargetPos = -1;
+    private int dragBlockStart = -1;
+    private int dragBlockEnd = -1;
+    private float dragDownY = 0f;
+    private View dragRowView = null;
+    private Runnable pendingLongPress = null;
     // Placement captured when an import flow starts, so the
     // selection at that moment decides even if it changes later.
     private ImportPlacementLogic.Placement pendingPlacement;
@@ -2106,6 +2123,9 @@ public class MainActivity extends Activity {
             @Override
             public View getView(int position, View convertView, ViewGroup parent) {
                 View row = super.getView(position, convertView, parent);
+                row.setTranslationY(0f);
+                row.setAlpha(1f);
+                row.setElevation(0f);
                 TextView text = (TextView) row.findViewById(android.R.id.text1);
                 PlaylistRow item = playlistRows.get(position);
                 boolean isCurrent = !item.header && item.trackIndex == currentIndex;
@@ -2132,6 +2152,13 @@ public class MainActivity extends Activity {
                     row.setBackground(sel);
                 } else {
                     row.setBackgroundColor(currentBg ? COLOR_BUTTON_LIT : COLOR_BG);
+                }
+                if (dragArmed && position == dragRowPos) {
+                    GradientDrawable dragBg = new GradientDrawable();
+                    dragBg.setColor(0xFF2E4A44);
+                    dragBg.setStroke(Math.max(1, dp(2)), COLOR_ACCENT);
+                    row.setBackground(dragBg);
+                    row.setElevation(dp(8));
                 }
                 return row;
             }
@@ -2191,43 +2218,96 @@ public class MainActivity extends Activity {
             }
         });
         // Tapping the empty area below the last row deselects, so
-        // imports land at the outermost level again.
+        // imports land at the outermost level again. Long-press is
+        // handled here too: a track long-press arms drag-reorder
+        // (move to drag, release without moving = delete confirm,
+        // the old behaviour); a folder header long-press keeps the
+        // delete-folder confirmation.
         playlistView.setOnTouchListener(new View.OnTouchListener() {
             private float downX;
             private float downY;
             private long downTime;
+            private int downPos;
 
             @Override
             public boolean onTouch(View v, MotionEvent ev) {
-                if (ev.getActionMasked() == MotionEvent.ACTION_DOWN) {
-                    downX = ev.getX();
-                    downY = ev.getY();
-                    downTime = ev.getEventTime();
-                } else if (ev.getActionMasked() == MotionEvent.ACTION_UP
-                        && ev.getEventTime() - downTime < 350
-                        && Math.abs(ev.getX() - downX) < dp(24)
-                        && Math.abs(ev.getY() - downY) < dp(24)
-                        && playlistView.pointToPosition(
-                                (int) ev.getX(), (int) ev.getY())
-                                == AdapterView.INVALID_POSITION) {
-                    clearSelection();
-                    lastTapTrackIndex = -1;
-                    updateImportLandingHint();
-                    if (playlistAdapter != null) {
-                        playlistAdapter.notifyDataSetChanged();
+                switch (ev.getActionMasked()) {
+                    case MotionEvent.ACTION_DOWN: {
+                        downX = ev.getX();
+                        downY = ev.getY();
+                        downTime = ev.getEventTime();
+                        downPos = playlistView.pointToPosition(
+                                (int) ev.getX(), (int) ev.getY());
+                        dragDownY = ev.getY();
+                        if (pendingLongPress != null) {
+                            uiHandler.removeCallbacks(pendingLongPress);
+                        }
+                        final int pos = downPos;
+                        pendingLongPress = () -> onPlaylistLongPress(pos);
+                        uiHandler.postDelayed(pendingLongPress,
+                                ViewConfiguration.getLongPressTimeout());
+                        return false;
                     }
+                    case MotionEvent.ACTION_MOVE: {
+                        if (dragArmed) {
+                            float dy = ev.getY() - dragDownY;
+                            if (!dragMoved && Math.abs(dy) > dp(8)) {
+                                dragMoved = true;
+                            }
+                            if (dragMoved) {
+                                updateDragVisual(dy);
+                            }
+                            return true;
+                        }
+                        if (dragConsumeUp) {
+                            return true;
+                        }
+                        // Finger travelling = scrolling, not a
+                        // long-press: cancel the pending one.
+                        if (Math.abs(ev.getY() - downY) > dp(12)
+                                || Math.abs(ev.getX() - downX) > dp(12)) {
+                            if (pendingLongPress != null) {
+                                uiHandler.removeCallbacks(pendingLongPress);
+                                pendingLongPress = null;
+                            }
+                        }
+                        return false;
+                    }
+                    case MotionEvent.ACTION_UP:
+                    case MotionEvent.ACTION_CANCEL: {
+                        if (pendingLongPress != null) {
+                            uiHandler.removeCallbacks(pendingLongPress);
+                            pendingLongPress = null;
+                        }
+                        if (dragArmed) {
+                            finishDrag(ev.getActionMasked()
+                                    == MotionEvent.ACTION_UP);
+                            return true; // no item click after drag
+                        }
+                        if (dragConsumeUp) {
+                            dragConsumeUp = false;
+                            return true;
+                        }
+                        if (ev.getActionMasked() == MotionEvent.ACTION_UP
+                                && ev.getEventTime() - downTime < 350
+                                && Math.abs(ev.getX() - downX) < dp(24)
+                                && Math.abs(ev.getY() - downY) < dp(24)
+                                && playlistView.pointToPosition(
+                                        (int) ev.getX(), (int) ev.getY())
+                                        == AdapterView.INVALID_POSITION) {
+                            clearSelection();
+                            lastTapTrackIndex = -1;
+                            updateImportLandingHint();
+                            if (playlistAdapter != null) {
+                                playlistAdapter.notifyDataSetChanged();
+                            }
+                        }
+                        return false;
+                    }
+                    default:
+                        return false;
                 }
-                return false; // list keeps scrolling / item clicks
             }
-        });
-        playlistView.setOnItemLongClickListener((parent, view, position, id) -> {
-            PlaylistRow item = playlistRows.get(position);
-            if (item.header) {
-                confirmRemoveFolder(item);
-            } else {
-                confirmRemoveTrack(item.trackIndex);
-            }
-            return true;
         });
         page.addView(playlistView, lp(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
 
@@ -2483,7 +2563,7 @@ public class MainActivity extends Activity {
             }
         } catch (Exception ignored) {
         }
-        return "1.1.7";
+        return "1.1.8";
     }
 
     private View settingsDivider() {
@@ -3527,6 +3607,7 @@ public class MainActivity extends Activity {
                 obj.put("group", track.groupId);
                 obj.put("groupName", track.groupName);
                 obj.put("rel", track.relPath);
+                obj.put("ord", track.sortOrder);
                 array.put(obj);
             }
             prefs.edit().putString("playlist", array.toString()).apply();
@@ -3547,10 +3628,12 @@ public class MainActivity extends Activity {
                 String name = obj.optString("name", queryDisplayName(uri));
                 // Old saved playlists have no group fields: those
                 // tracks migrate to loose, nothing is dropped.
-                playlist.add(new Track(uri, name,
+                Track restored = new Track(uri, name,
                         obj.optString("group", ""),
                         obj.optString("groupName", ""),
-                        obj.optString("rel", name)));
+                        obj.optString("rel", name));
+                restored.sortOrder = obj.optInt("ord", -1);
+                playlist.add(restored);
             }
             if (!playlist.isEmpty()) {
                 currentIndex = 0;
@@ -3657,13 +3740,14 @@ public class MainActivity extends Activity {
         // Direct tracks first (already path-sorted), then subfolders
         // in first-appearance order.
         List<String> subDirs = new ArrayList<>();
+        List<Integer> direct = new ArrayList<>();
         for (int index : under) {
             String rel = playlist.get(index).relPath;
             String rest = dirPath.isEmpty() ? rel
                     : rel.substring(dirPath.length() + 1);
             int slash = rest.indexOf('/');
             if (slash < 0) {
-                playlistRows.add(trackRow(index, depth + 1));
+                direct.add(index);
             } else {
                 String sub = dirPath.isEmpty() ? rest.substring(0, slash)
                         : dirPath + "/" + rest.substring(0, slash);
@@ -3671,6 +3755,33 @@ public class MainActivity extends Activity {
                     subDirs.add(sub);
                 }
             }
+        }
+        // Manual drag order wins over path sort once the user has
+        // reordered this folder; never-reordered tracks (sortOrder
+        // -1, e.g. newly imported) go last in path order.
+        boolean anyManual = false;
+        for (int index : direct) {
+            if (playlist.get(index).sortOrder >= 0) {
+                anyManual = true;
+                break;
+            }
+        }
+        if (anyManual) {
+            Collections.sort(direct, (a, b) -> {
+                int oa = playlist.get(a).sortOrder;
+                int ob = playlist.get(b).sortOrder;
+                int ka = oa < 0 ? Integer.MAX_VALUE : oa;
+                int kb = ob < 0 ? Integer.MAX_VALUE : ob;
+                if (ka != kb) {
+                    return Integer.compare(ka, kb);
+                }
+                return playlist.get(a).relPath.toLowerCase(Locale.US)
+                        .compareTo(playlist.get(b).relPath
+                                .toLowerCase(Locale.US));
+            });
+        }
+        for (int index : direct) {
+            playlistRows.add(trackRow(index, depth + 1));
         }
         for (String sub : subDirs) {
             appendDirRows(groupId, groupName, sub, members, depth + 1);
@@ -3772,6 +3883,265 @@ public class MainActivity extends Activity {
                 selKind, selGroupId, selPath);
         pendingPlacementGroupName = pendingPlacement.groupId.isEmpty()
                 ? "" : selGroupName;
+    }
+
+
+    // ------------------------------------------------------------------
+    // Long-press drag-reorder (within the track's own folder block)
+    // ------------------------------------------------------------------
+
+    /** Long-press fired: header = delete-folder confirm (as before);
+     *  track = arm drag-reorder. */
+    private void onPlaylistLongPress(int position) {
+        pendingLongPress = null;
+        if (position < 0 || position >= playlistRows.size()) {
+            return;
+        }
+        PlaylistRow item = playlistRows.get(position);
+        if (item.header) {
+            dragConsumeUp = true;
+            confirmRemoveFolder(item);
+            return;
+        }
+        // Sibling block: contiguous track rows at the same depth in
+        // the same group and containing folder. Headers and tracks
+        // from other folders are boundaries -- a track never crosses
+        // into another folder by dragging.
+        Track track = playlist.get(item.trackIndex);
+        String dir = track.groupId.isEmpty() ? ""
+                : ImportPlacementLogic.containingDir(track.relPath);
+        int start = position;
+        while (start - 1 >= 0 && isSiblingRow(start - 1, item, track, dir)) {
+            start--;
+        }
+        int end = position;
+        while (end + 1 < playlistRows.size()
+                && isSiblingRow(end + 1, item, track, dir)) {
+            end++;
+        }
+        dragArmed = true;
+        dragMoved = false;
+        dragRowPos = position;
+        dragTargetPos = position;
+        dragBlockStart = start;
+        dragBlockEnd = end;
+        dragRowView = playlistChildAt(position);
+        if (playlistView != null) {
+            playlistView.performHapticFeedback(
+                    android.view.HapticFeedbackConstants.LONG_PRESS);
+            if (playlistView.getParent() != null) {
+                playlistView.getParent()
+                        .requestDisallowInterceptTouchEvent(true);
+            }
+        }
+        if (playlistAdapter != null) {
+            playlistAdapter.notifyDataSetChanged();
+        }
+        // notifyDataSetChanged relayouts; re-grab the row view after.
+        uiHandler.post(() -> {
+            if (dragArmed) {
+                dragRowView = playlistChildAt(dragRowPos);
+                if (dragRowView != null) {
+                    dragRowView.setElevation(dp(8));
+                }
+            }
+        });
+    }
+
+    private boolean isSiblingRow(int position, PlaylistRow dragged,
+                                 Track draggedTrack, String dir) {
+        PlaylistRow row = playlistRows.get(position);
+        if (row.header || row.depth != dragged.depth
+                || row.trackIndex < 0 || row.trackIndex >= playlist.size()) {
+            return false;
+        }
+        Track t = playlist.get(row.trackIndex);
+        if (!t.groupId.equals(draggedTrack.groupId)) {
+            return false;
+        }
+        String tDir = t.groupId.isEmpty() ? ""
+                : ImportPlacementLogic.containingDir(t.relPath);
+        return tDir.equals(dir);
+    }
+
+    private View playlistChildAt(int position) {
+        if (playlistView == null) {
+            return null;
+        }
+        int child = position - playlistView.getFirstVisiblePosition();
+        if (child < 0 || child >= playlistView.getChildCount()) {
+            return null;
+        }
+        return playlistView.getChildAt(child);
+    }
+
+    /** Dragged row follows the finger (clamped to its block);
+     *  siblings between old and target slot shift one row. */
+    private void updateDragVisual(float dy) {
+        View first = playlistChildAt(dragBlockStart);
+        View last = playlistChildAt(dragBlockEnd);
+        if (dragRowView == null) {
+            dragRowView = playlistChildAt(dragRowPos);
+        }
+        if (dragRowView == null) {
+            return;
+        }
+        float minDy = first != null
+                ? first.getTop() - dragRowView.getTop() : dy;
+        float maxDy = last != null
+                ? last.getBottom() - dragRowView.getBottom() : dy;
+        float clamped = Math.max(minDy, Math.min(maxDy, dy));
+        dragRowView.setTranslationY(clamped);
+        dragRowView.setAlpha(0.92f);
+        float center = dragRowView.getTop() + clamped
+                + dragRowView.getHeight() / 2f;
+        int target = dragRowPos;
+        for (int pos = dragBlockStart; pos <= dragBlockEnd; pos++) {
+            View child = playlistChildAt(pos);
+            if (child == null) {
+                continue;
+            }
+            float childCenter = child.getTop() + child.getHeight() / 2f;
+            if (center > childCenter) {
+                target = pos;
+            }
+        }
+        // Moving up: target is the first slot whose centre the
+        // dragged centre has passed going up.
+        if (clamped < 0) {
+            target = dragBlockEnd;
+            for (int pos = dragBlockEnd; pos >= dragBlockStart; pos--) {
+                View child = playlistChildAt(pos);
+                if (child == null) {
+                    continue;
+                }
+                float childCenter = child.getTop()
+                        + child.getHeight() / 2f;
+                if (center < childCenter) {
+                    target = pos;
+                }
+            }
+        }
+        dragTargetPos = Math.max(dragBlockStart,
+                Math.min(dragBlockEnd, target));
+        int rowHeight = dragRowView.getHeight()
+                + playlistView.getDividerHeight();
+        for (int pos = dragBlockStart; pos <= dragBlockEnd; pos++) {
+            if (pos == dragRowPos) {
+                continue;
+            }
+            View child = playlistChildAt(pos);
+            if (child == null) {
+                continue;
+            }
+            float shift = 0f;
+            if (dragTargetPos > dragRowPos
+                    && pos > dragRowPos && pos <= dragTargetPos) {
+                shift = -rowHeight;
+            } else if (dragTargetPos < dragRowPos
+                    && pos < dragRowPos && pos >= dragTargetPos) {
+                shift = rowHeight;
+            }
+            child.animate().translationY(shift).setDuration(120).start();
+        }
+    }
+
+    private void finishDrag(boolean dropped) {
+        int fromPos = dragRowPos;
+        int toPos = dragTargetPos;
+        boolean moved = dragMoved && dropped && toPos != fromPos;
+        boolean deleteConfirm = dropped && !dragMoved;
+        int trackIndex = (fromPos >= 0 && fromPos < playlistRows.size())
+                ? playlistRows.get(fromPos).trackIndex : -1;
+        // Clear visual state before any refresh.
+        for (int i = 0; i < playlistView.getChildCount(); i++) {
+            View child = playlistView.getChildAt(i);
+            child.animate().cancel();
+            child.setTranslationY(0f);
+            child.setAlpha(1f);
+            child.setElevation(0f);
+        }
+        dragArmed = false;
+        dragMoved = false;
+        dragRowPos = -1;
+        dragTargetPos = -1;
+        dragBlockStart = -1;
+        dragBlockEnd = -1;
+        dragRowView = null;
+        if (moved) {
+            commitReorder(fromPos, toPos);
+        } else {
+            refreshPlaylistUi();
+            if (deleteConfirm && trackIndex >= 0) {
+                confirmRemoveTrack(trackIndex);
+            }
+        }
+    }
+
+    /**
+     * Moves the dragged track to the target slot inside its sibling
+     * block. The sibling tracks keep the playlist slots they already
+     * occupied (other folders / hidden collapsed tracks untouched);
+     * folder tracks also get a manual sortOrder so the folder view
+     * keeps the new order instead of falling back to path sort.
+     * Current/pending track follow the Track object, not the index.
+     */
+    private void commitReorder(int fromPos, int toPos) {
+        PlaylistRow draggedRow = playlistRows.get(fromPos);
+        Track draggedTrack = playlist.get(draggedRow.trackIndex);
+        String dir = draggedTrack.groupId.isEmpty() ? ""
+                : ImportPlacementLogic.containingDir(draggedTrack.relPath);
+        int start = fromPos;
+        while (start - 1 >= 0
+                && isSiblingRow(start - 1, draggedRow, draggedTrack, dir)) {
+            start--;
+        }
+        int end = fromPos;
+        while (end + 1 < playlistRows.size()
+                && isSiblingRow(end + 1, draggedRow, draggedTrack, dir)) {
+            end++;
+        }
+        List<Track> siblings = new ArrayList<>();
+        List<Integer> slots = new ArrayList<>();
+        for (int pos = start; pos <= end; pos++) {
+            int idx = playlistRows.get(pos).trackIndex;
+            siblings.add(playlist.get(idx));
+            slots.add(idx);
+        }
+        Collections.sort(slots);
+        siblings.remove(draggedTrack);
+        siblings.add(toPos - start, draggedTrack);
+        Track currentTrack = currentIndex >= 0
+                && currentIndex < playlist.size()
+                ? playlist.get(currentIndex) : null;
+        Track pendingTrack = pendingFadeIndex >= 0
+                && pendingFadeIndex < playlist.size()
+                ? playlist.get(pendingFadeIndex) : null;
+        for (int i = 0; i < slots.size(); i++) {
+            Track t = siblings.get(i);
+            playlist.set(slots.get(i), t);
+            if (!t.groupId.isEmpty()) {
+                t.sortOrder = i * 10;
+            }
+        }
+        currentIndex = currentTrack != null
+                ? indexOfTrack(currentTrack) : -1;
+        pendingFadeIndex = pendingTrack != null
+                ? indexOfTrack(pendingTrack) : -1;
+        lastTapTrackIndex = -1;
+        selectTrackRow(indexOfTrack(draggedTrack));
+        persistPlaylist();
+        refreshPlaylistUi();
+        updateTransportUi();
+    }
+
+    private int indexOfTrack(Track track) {
+        for (int i = 0; i < playlist.size(); i++) {
+            if (playlist.get(i) == track) {
+                return i;
+            }
+        }
+        return -1;
     }
 
     /** Long-press on a track: confirm, then remove (like folders). */
