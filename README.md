@@ -61,13 +61,13 @@ Support / 支持 / サポート: [Ko-fi](https://ko-fi.com/shuhtaiwan)
 
 DfxWheel 是一款極簡的 Android 音檔播放 app，專注於播放與音效調整：10 段等化器加上 Fidelity、Ambience、Surround、Dynamic Boost、Bass 五個效果，引擎直接移植 FxSound（fxsound2/fxsound-app）的 `dsp/` 模組（DfxDsp），只搬 DSP 核心，不搬 Windows GUI、JUCE 或虛擬驅動。播放本身完全離線；線上更新預設手動，不按「檢查更新」就不連網（也可改成開啟時自動檢查、只提示不自動下載安裝），為此有 INTERNET 與安裝更新權限。音樂媒體權限只有一個，第一次匯入資料夾時問一次，之後用 app 內資料夾瀏覽器（MediaStore）直接匯入、不再跳系統授權框（拒絕則退回 SAF 選資料夾）；加入單檔走系統檔案選擇器（SAF）。
 
-目標裝置為 Samsung SM-N770F（Note10 Lite）/ Android 13 / arm64-v8a；minSdk 26、targetSdk 33。方向自動旋轉（直/橫都支援，旋轉不中斷播放）。套件名稱（package）：`com.js.dfxplay`。
+目標為 Android 13 / arm64-v8a；minSdk 26、targetSdk 33。方向自動旋轉（直/橫都支援，旋轉不中斷播放）。套件名稱（package）：`com.js.dfxplay`。
 
 **English**
 
 DfxWheel is a minimal Android audio player focused on playback and sound adjustment: a 10-band equalizer plus five effects — Fidelity, Ambience, Surround, Dynamic Boost, and Bass. The DSP engine is a direct port of the `dsp/` module (DfxDsp) from FxSound (fxsound2/fxsound-app); only the DSP core was ported, not the Windows GUI, JUCE, or the virtual driver. Playback itself is fully offline; online update defaults to manual, so there is no network use until you tap Check for updates (auto-check on launch, prompt-only, is opt-in), which is why the app holds INTERNET and install-update permissions. Its single music-media permission is asked only on the first folder import, after which the in-app MediaStore folder browser imports directly with no system dialog (denying it falls back to the SAF tree picker); single files are picked through the system file picker (SAF).
 
-The target device is the Samsung SM-N770F (Note10 Lite) running Android 13 on arm64-v8a; minSdk 26, targetSdk 33. Orientation auto-rotates (portrait and landscape; rotation does not interrupt playback). Package name: `com.js.dfxplay`.
+Targets Android 13 on arm64-v8a; minSdk 26, targetSdk 33. Orientation auto-rotates (portrait and landscape; rotation does not interrupt playback). Package name: `com.js.dfxplay`.
 
 ---
 
@@ -246,7 +246,7 @@ Credits: thanks to the FxSound team (fxsound2/fxsound-app) for open-sourcing the
 
 **繁體中文**
 
-- **實機驗證範圍有限**：主要在 Samsung SM-N770F / Android 13 上迭代實測，其他裝置與 Android 版本未廣泛驗證。
+- **實機驗證範圍有限**：主要在 Android 13 上迭代實測，其他裝置與 Android 版本未廣泛驗證。
 - **聲音不宣稱與 Windows 版逐 sample 相同**：引擎相同，但取樣率、聲道處理與移植 shim 可能造成差異。
 - **Flat 不是逐 sample 直通**：Flat（全零）時引擎的 optimizer 永遠在鏈上（含 lookahead delay），所以不是 bit-perfect 直通；要聽原聲請用 Bypass。
 - **預設為等效參數表**：預設值是等效參數表，非直接解析上游 `.fac` 檔案。
@@ -257,7 +257,7 @@ Credits: thanks to the FxSound team (fxsound2/fxsound-app) for open-sourcing the
 
 **English**
 
-- **Limited on-device verification**: iterated and tested mainly on a Samsung SM-N770F running Android 13; other devices and Android versions have not been broadly verified.
+- **Limited on-device verification**: iterated and tested mainly on Android 13; other devices and Android versions have not been broadly verified.
 - **Sound is not claimed to be sample-identical to the Windows version**: the engine is the same, but sample-rate handling, channel handling, and the porting shims may cause differences.
 - **Flat is not sample-identical passthrough**: with Flat (all zeros) the engine's optimizer is always in the chain (including lookahead delay), so it is not bit-perfect passthrough; use Bypass for the original sound.
 - **Presets are an equivalent parameter table**: preset values come from an equivalent parameter table, not from parsing upstream `.fac` files directly.

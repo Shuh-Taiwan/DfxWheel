@@ -226,8 +226,8 @@ First release. An Android audio player whose DSP engine is a direct port of FxSo
   Fully offline, no INTERNET permission; SAF picking requires no storage permission.
 - 多語系 8 種（繁體中文、英文、日本語、Português (Brasil)、한국어、Español、Français、Deutsch），語言選單帶國旗 emoji，預設自動跟隨手機、可手動選並記住；簡體中文刻意不支援，自動模式下簡中手機顯示英文，繁中地區顯示繁體中文，其他不支援語言 fallback 英文。
   8 UI languages (Traditional Chinese, English, Japanese, Brazilian Portuguese, Korean, Spanish, French, German) with flag emoji in the language menu; follows the system language by default, manual choice remembered. Simplified Chinese intentionally unsupported: Simplified Chinese devices show English in automatic mode, Traditional Chinese regions show Traditional Chinese, other unsupported languages fall back to English.
-- 目標 Samsung SM-N770F（Note10 Lite）/ Android 13 / arm64-v8a；minSdk 26、targetSdk 33；package `com.js.dfxplay`。
-  Target: Samsung SM-N770F (Note10 Lite) / Android 13 / arm64-v8a; minSdk 26, targetSdk 33; package `com.js.dfxplay`.
+- 目標 Android 13 / arm64-v8a；minSdk 26、targetSdk 33；package `com.js.dfxplay`。
+  Target: Android 13 / arm64-v8a; minSdk 26, targetSdk 33; package `com.js.dfxplay`.
 
 ### Known limitations / 已知限制
 
