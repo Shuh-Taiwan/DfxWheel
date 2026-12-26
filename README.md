@@ -8,13 +8,13 @@ DfxWheel 是一款免費、開源的 Android 音檔播放 app，DSP 音效引擎
 
 **English**
 
-DfxWheel is a free, open-source Android audio player whose DSP engine is a direct port of FxSound's DfxDsp. It offers a 10-band equalizer, five effects — Fidelity, Ambience, Surround, Dynamic Boost, and Bass — plus presets and a Bypass A/B switch for instant comparison with the original sound. Folders import as a nested playlist, manual track switches crossfade over one second, portrait mode adjusts volume by circling a click wheel, and landscape mode becomes an animated cassette display. Panel and cassette-shell colours are yours to pick.
+DfxWheel is a free, open-source Android audio player whose DSP engine is a direct port of FxSound's DfxDsp. It offers a 10-band equalizer, five effects — Fidelity, Ambience, Surround, Dynamic Boost, and Bass — plus presets and a Bypass A/B switch for instant comparison with the original sound. Folders import as a nested playlist, manual track switches crossfade over one second, portrait mode adjusts volume by circling a rotary wheel, and landscape mode becomes an animated cassette display. Panel and cassette-shell colours are yours to pick.
 
 No ads, no tracking, and playback is fully offline. Online updates default to manual: nothing connects until you check. Eight languages are supported, and the project is licensed under AGPL-3.0. DfxWheel is not affiliated with FxSound; the name is mentioned only to credit the engine's origin.
 
 **日本語**
 
-DfxWheel は、DSP 音響エンジンに FxSound の DfxDsp を直接移植した、無料・オープンソースの Android 音声プレーヤーです。10 バンドイコライザーに、Fidelity、Ambience、Surround、Dynamic Boost、Bass の 5 つのエフェクトとプリセットを搭載し、Bypass A/B で原音とすぐに聴き比べられます。フォルダは階層のまま取り込め、手動で曲を切り替えると 1 秒のクロスフェードがかかります。縦画面ではクリックホイールを回して音量を調整し、横画面ではアニメーションするカセット表示になります。パネルとカセットシェルの色も自由に選べます。
+DfxWheel は、DSP 音響エンジンに FxSound の DfxDsp を直接移植した、無料・オープンソースの Android 音声プレーヤーです。10 バンドイコライザーに、Fidelity、Ambience、Surround、Dynamic Boost、Bass の 5 つのエフェクトとプリセットを搭載し、Bypass A/B で原音とすぐに聴き比べられます。フォルダは階層のまま取り込め、手動で曲を切り替えると 1 秒のクロスフェードがかかります。縦画面では回転ホイールを回して音量を調整し、横画面ではアニメーションするカセット表示になります。パネルとカセットシェルの色も自由に選べます。
 
 広告なし、トラッキングなし、再生は完全オフライン。オンライン更新は手動が初期設定で、確認ボタンを押すまで接続しません。8 言語に対応し、ライセンスは AGPL-3.0 です。本プロジェクトは FxSound 公式とは関係がなく、名称はエンジンの出典を示すためだけに記載しています。
 
@@ -105,7 +105,7 @@ Targets Android 13 on arm64-v8a; minSdk 26, targetSdk 33. Orientation auto-rotat
 
 **繁體中文**
 
-極簡深灰底、單一青綠強調色。**整個 app 全螢幕滿板**：所有頁面（直/橫、播放/清單/等化/音效/設定）都沉浸式藏狀態列與導航列，沒有標題列、沒有 ⋮ 選單，上下無黑邊；邊緣滑可暫時叫出系統列。主畫面只留播放。**橫版**是純展示頁面：程式繪製的卡帶（深色殼、手寫感標籤寫檔名與 8964（透明度 60%）、teal 條、透明窗幾乎被大捲帶輪與白色齒輪 hub 填滿、磁帶量隨進度增減、NORMAL POSITION 字樣）全螢幕滿板，沒有控制列；有內嵌封面時，一張 cover 圖連續貫穿標籤區與透明窗區當底圖（全彩 100%，無壓暗/半透層，裁切焦點在圖高上三分之一，捲帶輪、檔名與歌手名靠陰影疊在上面），無封面維持奶油標籤與深色窗。橫版手勢：點一下播放/暫停、點兩下左半上一首/右半下一首、畫面中間橫向拖動 seek、長按叫出選單；左下十二色色環圖示鈕（半透底）點開同一個 HSV 選色器改卡帶殼體顏色（殼體主色與衍生深淺/邊框，cover 全彩、標籤、捲帶輪不變，殼色不染 cover；預設深色殼，「自動」回預設，自訂色記住，與直版面板色各自獨立）。**直版**：click wheel 版面（程式繪製，無品牌字樣）——上半螢幕區放 cover（換歌約 0.6 秒漸變；快點兩下進滿畫面只剩 cover，再雙擊或返回退出，滿畫面左右滑停用）、曲名/歌手名/專輯名、一條細進度條；下半大圓盤飛梭手指畫圓旋轉調音量（段落感、顯示 %），點按四區 MENU 進清單/左上一首/右下一首/下播放暫停，中央鈕播放暫停；重複與隨機在圓盤兩側（與圓盤留間距不重疊），右下圓形 Bypass（效果開＝面板色、原聲＝轉盤灰），左下十二色色環圖示鈕點開 HSV 選色器（外圈色相環＋中間飽和度/明度三角形，拖曳即時預覽面板色，附「自動」回手機系統設定；面板色預設抓手機本身設定，選了自訂色才改並記住）。左右邊緣滑只在**播放 ⇄ 清單**兩頁之間循環切換（同方向再滑就繞回來）；**等化器 / 音效 / 設定**不參與左右滑（拉 bar 不誤觸），從清單頁下方的等化器／音效／設定按鈕進入（橫版長按叫出選單）；等化器／音效／設定頁上方有可見返回鍵（系統返回亦可），回到進入前的播放或清單頁，清單頁按返回回主播放頁。沒有底部分頁列。音量與平衡滑桿在音效頁下方，預設與 Bypass 也在音效頁。
+極簡深灰底、單一青綠強調色。**整個 app 全螢幕滿板**：所有頁面（直/橫、播放/清單/等化/音效/設定）都沉浸式藏狀態列與導航列，沒有標題列、沒有 ⋮ 選單，上下無黑邊；邊緣滑可暫時叫出系統列。主畫面只留播放。**橫版**是純展示頁面：程式繪製的卡帶（深色殼、手寫感標籤寫檔名與 8964（透明度 60%）、teal 條、透明窗幾乎被大捲帶輪與白色齒輪 hub 填滿、磁帶量隨進度增減、NORMAL POSITION 字樣）全螢幕滿板，沒有控制列；有內嵌封面時，一張 cover 圖連續貫穿標籤區與透明窗區當底圖（全彩 100%，無壓暗/半透層，裁切焦點在圖高上三分之一，捲帶輪、檔名與歌手名靠陰影疊在上面），無封面維持奶油標籤與深色窗。橫版手勢：點一下播放/暫停、點兩下左半上一首/右半下一首、畫面中間橫向拖動 seek、長按叫出選單；左下十二色色環圖示鈕（半透底）點開同一個 HSV 選色器改卡帶殼體顏色（殼體主色與衍生深淺/邊框，cover 全彩、標籤、捲帶輪不變，殼色不染 cover；預設深色殼，「自動」回預設，自訂色記住，與直版面板色各自獨立）。**直版**：rotary wheel 版面（程式繪製，無品牌字樣）——上半螢幕區放 cover（換歌約 0.6 秒漸變；快點兩下進滿畫面只剩 cover，再雙擊或返回退出，滿畫面左右滑停用）、曲名/歌手名/專輯名、一條細進度條；下半大圓盤飛梭手指畫圓旋轉調音量（段落感、顯示 %），點按四區 MENU 進清單/左上一首/右下一首/下播放暫停，中央鈕播放暫停；重複與隨機在圓盤兩側（與圓盤留間距不重疊），右下圓形 Bypass（效果開＝面板色、原聲＝轉盤灰），左下十二色色環圖示鈕點開 HSV 選色器（外圈色相環＋中間飽和度/明度三角形，拖曳即時預覽面板色，附「自動」回手機系統設定；面板色預設抓手機本身設定，選了自訂色才改並記住）。左右邊緣滑只在**播放 ⇄ 清單**兩頁之間循環切換（同方向再滑就繞回來）；**等化器 / 音效 / 設定**不參與左右滑（拉 bar 不誤觸），從清單頁下方的等化器／音效／設定按鈕進入（橫版長按叫出選單）；等化器／音效／設定頁上方有可見返回鍵（系統返回亦可），回到進入前的播放或清單頁，清單頁按返回回主播放頁。沒有底部分頁列。音量與平衡滑桿在音效頁下方，預設與 Bypass 也在音效頁。
 
 **English**
 

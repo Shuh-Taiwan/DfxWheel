@@ -10,7 +10,7 @@ import android.view.MotionEvent;
 import android.view.View;
 
 /**
- * Programmatically drawn click wheel for the portrait play page.
+ * Programmatically drawn rotary wheel for the portrait play page.
  * The wheel really works (design decision): a finger circling on the
  * ring rotates it -- clockwise raises the volume, counter-clockwise
  * lowers it, one step per 15 degrees with a haptic tick per step.

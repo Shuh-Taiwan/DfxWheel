@@ -600,7 +600,7 @@ public class MainActivity extends Activity {
                     ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.MATCH_PARENT));
         }
-        // Volume % pill shown while the click wheel rotates.
+        // Volume % pill shown while the rotary wheel rotates.
         volumeIndicator = new TextView(this);
         volumeIndicator.setTextColor(0xFFFFFFFF);
         volumeIndicator.setTextSize(18);
@@ -744,7 +744,7 @@ public class MainActivity extends Activity {
         // not from comparing page indices.
         private boolean incomingFromRight = false;
         // No right-side vertical volume swipe any more (design
-        // decision): the click wheel rotation covers volume, the
+        // decision): the rotary wheel rotation covers volume, the
         // right edge only pages.
 
         SwipePager() {
@@ -787,7 +787,7 @@ public class MainActivity extends Activity {
             targetTab = -1;
             edgeLeft = downX <= edgeWidth;
             edgeRight = downX >= getWidth() - edgeWidth;
-            // The click wheel owns its own touches: no page swipe
+            // The rotary wheel owns its own touches: no page swipe
             // starts on it. Same for the cassette colour button in
             // the landscape lower-left corner (inside the edge
             // strip): its tap must not become a page swipe.
@@ -1584,7 +1584,7 @@ public class MainActivity extends Activity {
      * Portrait: click-wheel layout (approved preview, drawn in
      * code, no brand wording). Upper half is a recessed screen:
      * cover, title, artist, album, one thin seek bar with times.
-     * Lower half is a working click wheel -- circling a finger on
+     * Lower half is a working rotary wheel -- circling a finger on
      * the ring rotates volume, taps on the ring zones are MENU /
      * previous / next / play-pause, centre is play-pause. Repeat
      * and shuffle sit at the wheel's sides, round Bypass lower
@@ -4289,7 +4289,7 @@ public class MainActivity extends Activity {
         }
         if (portraitBypassButton != null) {
             // Round button: panel colour when effects are on
-            // (processed sound), the click wheel's grey when
+            // (processed sound), the rotary wheel's grey when
             // effects are off (original sound / Bypass). A muted
             // ring keeps the disc visible when it matches the
             // panel; text uses the panel text colour either way.
