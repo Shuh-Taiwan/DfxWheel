@@ -148,13 +148,13 @@ Decoding uses MediaExtractor + MediaCodec, supporting mp3 / m4a / aac / wav / fl
 
 語言選單每項帶國旗 emoji；預設「自動跟隨手機」，也可手動選擇並記住。少數裝置的國旗 emoji 可能只顯示字母代碼，屬可接受降級。
 
-**簡體中文刻意不支援。** 自動模式下：簡中手機（zh-CN / zh-SG / Hans / 無法判定繁簡）判斷為英文手機、顯示英文；繁中地區（zh-TW / zh-HK / zh-MO / Hant）顯示繁體中文；其他不支援的語言 fallback 英文。
+自動模式下，系統語言不在上述支援清單內時，顯示英文。
 
 **English**
 
 The UI supports 8 languages: Traditional Chinese, English, Japanese, Brazilian Portuguese, Korean, Spanish, French, and German. Each entry in the language menu carries a flag emoji; the default is "follow system language", and a manual choice is remembered. On a few devices flag emoji may render as letter codes only — an accepted degradation.
 
-**Simplified Chinese is intentionally not supported.** In automatic mode, a Simplified Chinese device (zh-CN / zh-SG / Hans / undetermined script) is treated as an English device and shows English; Traditional Chinese regions (zh-TW / zh-HK / zh-MO / Hant) show Traditional Chinese; any other unsupported language falls back to English.
+In automatic mode, a system language outside the supported list above falls back to English.
 
 ---
 
