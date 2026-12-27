@@ -27,6 +27,10 @@ Support / 支持 / サポート: [Ko-fi](https://ko-fi.com/shuhtaiwan)
 > 原暫定名稱 DfxPlay，1.1.1 改名為 DfxWheel（套件名稱維持 `com.js.dfxplay`，可覆蓋安裝）。
 > Renamed from the provisional name DfxPlay to DfxWheel in 1.1.1 (package name stays `com.js.dfxplay`, so it installs over the old version).
 
+**宣傳片 / Promo video**
+
+[![DfxWheel 宣傳片](https://img.youtube.com/vi/fY5EvH6OlHo/hqdefault.jpg)](https://www.youtube.com/watch?v=fY5EvH6OlHo)
+
 **截圖 / Screenshots**
 
 <img src="docs/screenshots/IMG_3183.jpeg" width="220" alt="DfxWheel screenshot">
