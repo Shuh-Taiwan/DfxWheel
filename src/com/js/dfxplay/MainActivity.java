@@ -2563,7 +2563,7 @@ public class MainActivity extends Activity {
             }
         } catch (Exception ignored) {
         }
-        return "1.1.9";
+        return "1.1.10";
     }
 
     private View settingsDivider() {

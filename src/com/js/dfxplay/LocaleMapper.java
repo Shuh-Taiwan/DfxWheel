@@ -6,13 +6,11 @@ import java.util.Locale;
  * Pure function mapping a device locale to one of the eight supported
  * UI languages, for the "Auto (follow device)" language option.
  *
- * Simplified Chinese is intentionally not supported: a Simplified
- * Chinese device (zh-CN / zh-SG / script Hans, or zh where the script
- * cannot be determined) is treated as an English device. Only
+ * Locales outside the supported set fall back to English. Only
  * Traditional Chinese regions (zh-TW / zh-HK / zh-MO / script Hant)
- * get Traditional Chinese. This is explicit because Android resource
- * fallback alone might match values-zh-rTW for a zh-CN device merely
- * because both are "zh".
+ * get Traditional Chinese; other zh locales use English. This is
+ * explicit because Android resource fallback alone might match
+ * values-zh-rTW for another zh locale merely because both are "zh".
  */
 public final class LocaleMapper {
     public static final String TAG_TRADITIONAL_CHINESE = "zh-TW";
