@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.1.9] - 2026-12-27
+
+### Changed / 變更
+
+- 公開文字與使用說明改用通用說法「圓盤／rotary wheel」，不再使用他人商標詞；功能與介面不變。
+  Public text and the user guide now use the generic wording "rotary wheel" instead of a trademark term; features and UI are unchanged.
+
 ## [1.1.8] - 2026-12-25
 
 ### Added / 新增
