@@ -88,7 +88,7 @@ import java.util.Random;
  * full-screen cassette (one cover image spanning label + window
  * when present), no control bar; tap = play/pause,
  * double-tap left/right = previous/next, centre horizontal drag =
- * seek, long-press = menu. Portrait play page: click-wheel layout
+ * seek, long-press = menu. Portrait play page: rotary wheel layout
  * (screen with cover/title/artist/album + thin seek bar above, a
  * working rotating wheel below, round Bypass lower right, small
  * palette button lower left opening an HSV colour picker; panel
@@ -1581,7 +1581,7 @@ public class MainActivity extends Activity {
     }
 
     /**
-     * Portrait: click-wheel layout (approved preview, drawn in
+     * Portrait: rotary wheel layout (approved preview, drawn in
      * code, no brand wording). Upper half is a recessed screen:
      * cover, title, artist, album, one thin seek bar with times.
      * Lower half is a working rotary wheel -- circling a finger on
