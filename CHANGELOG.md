@@ -6,6 +6,20 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.1.11] - 2026-12-28
+
+### Added / 新增
+
+- 拔掉耳機或藍牙音訊斷開時，播放自動暫停，不會突然改用手機喇叭繼續播；不會自動恢復播放。使用說明八語同步更新。
+  Playback now pauses automatically when headphones are unplugged or Bluetooth audio disconnects, instead of suddenly continuing through the phone speaker; it does not resume on its own. User guide updated in all 8 languages.
+
+## [1.1.10] - 2026-12-28
+
+### Changed / 變更
+
+- 使用說明八語系的語言說明改為只列支援的語言，語氣更中性；語言行為不變。
+  The language note in the user guide (all 8 languages) now simply lists the supported languages, in more neutral wording; language behaviour is unchanged.
+
 ## [1.1.9] - 2026-12-27
 
 ### Changed / 變更

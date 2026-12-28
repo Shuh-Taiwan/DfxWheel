@@ -3,10 +3,12 @@ package com.js.dfxplay;
 import android.Manifest;
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.BroadcastReceiver;
 import android.content.ContentUris;
 import android.content.Context;
 import android.content.pm.PackageManager;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
 import android.database.Cursor;
@@ -18,6 +20,7 @@ import android.graphics.Path;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.media.AudioAttributes;
+import android.media.AudioManager;
 import android.media.AudioFormat;
 import android.media.AudioTrack;
 import android.media.MediaCodec;
@@ -25,6 +28,7 @@ import android.media.MediaExtractor;
 import android.media.MediaFormat;
 import android.media.MediaMetadataRetriever;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -232,6 +236,20 @@ public class MainActivity extends Activity {
     // Player thread state
     private volatile int playGeneration = 0;
     private volatile boolean playerPaused = false;
+    // Pauses when audio output switches back to the phone speaker
+    // (wired headphones unplugged or Bluetooth audio disconnected),
+    // so playback never suddenly continues out loud. No auto-resume.
+    private final BroadcastReceiver becomingNoisyReceiver =
+            new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            if (AudioManager.ACTION_AUDIO_BECOMING_NOISY
+                    .equals(intent.getAction())) {
+                onPausePressed();
+            }
+        }
+    };
+    private boolean becomingNoisyRegistered = false;
     private volatile long seekRequestMs = -1;
     private volatile long positionMs = 0;
     private volatile long durationMs = 0;
@@ -407,6 +425,15 @@ public class MainActivity extends Activity {
         DspEngine.nativeInit();
         applyAllDspSettings();
         buildUi();
+        IntentFilter noisyFilter = new IntentFilter(
+                AudioManager.ACTION_AUDIO_BECOMING_NOISY);
+        if (Build.VERSION.SDK_INT >= 33) {
+            registerReceiver(becomingNoisyReceiver, noisyFilter,
+                    Context.RECEIVER_NOT_EXPORTED);
+        } else {
+            registerReceiver(becomingNoisyReceiver, noisyFilter);
+        }
+        becomingNoisyRegistered = true;
         if (prefs.getBoolean("return_to_settings", false)) {
             // Language change recreated the activity; land back on
             // Settings instead of the Play page.
@@ -456,6 +483,14 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        if (becomingNoisyRegistered) {
+            becomingNoisyRegistered = false;
+            try {
+                unregisterReceiver(becomingNoisyReceiver);
+            } catch (IllegalArgumentException ignored) {
+                // Already unregistered; nothing to clean up.
+            }
+        }
         uiHandler.removeCallbacks(uiTick);
         stopPlayback();
         saveSettings();
@@ -2563,7 +2598,7 @@ public class MainActivity extends Activity {
             }
         } catch (Exception ignored) {
         }
-        return "1.1.10";
+        return "1.1.11";
     }
 
     private View settingsDivider() {
