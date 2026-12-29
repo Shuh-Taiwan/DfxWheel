@@ -2598,7 +2598,7 @@ public class MainActivity extends Activity {
             }
         } catch (Exception ignored) {
         }
-        return "1.1.11";
+        return "1.1.12";
     }
 
     private View settingsDivider() {
@@ -4383,19 +4383,30 @@ public class MainActivity extends Activity {
         return ids;
     }
 
+    private List<String> playlistRelPaths() {
+        List<String> paths = new ArrayList<>();
+        for (Track track : playlist) {
+            paths.add(track.relPath);
+        }
+        return paths;
+    }
+
     /**
      * Next/previous within the current repeat scope: folder repeat
-     * stays inside the current track's whole imported folder tree
-     * (loose tracks are their own group), all/off/one use the full
-     * playlist. Shuffle draws from the same scope.
+     * stays inside the current track's big folder including its
+     * subfolders, never crossing into a sibling big folder from
+     * the same import (loose tracks are their own group);
+     * all/off/one use the full playlist. Shuffle draws from the
+     * same scope.
      */
     private void playRelative(int delta, boolean manual) {
         if (playlist.isEmpty()) {
             return;
         }
         List<String> groupIds = playlistGroupIds();
+        List<String> relPaths = playlistRelPaths();
         List<Integer> scope = PlaylistLogic.scopeIndices(
-                groupIds, currentIndex, repeatMode);
+                groupIds, relPaths, currentIndex, repeatMode);
         int next;
         if (shuffle && scope.size() > 1) {
             do {
@@ -4403,7 +4414,8 @@ public class MainActivity extends Activity {
             } while (next == currentIndex);
         } else {
             next = PlaylistLogic.stepIndex(
-                    groupIds, currentIndex, repeatMode, delta, manual);
+                    groupIds, relPaths, currentIndex, repeatMode,
+                    delta, manual);
             if (next < 0) {
                 stopPlayback();
                 updateTransportUi();
@@ -4444,7 +4456,8 @@ public class MainActivity extends Activity {
             return;
         }
         if (!shuffle && repeatMode == REPEAT_OFF
-                && PlaylistLogic.isScopeEnd(playlistGroupIds(), currentIndex, repeatMode)) {
+                && PlaylistLogic.isScopeEnd(playlistGroupIds(),
+                        playlistRelPaths(), currentIndex, repeatMode)) {
             positionMs = 0;
             updateTransportUi();
             updateProgressUi();

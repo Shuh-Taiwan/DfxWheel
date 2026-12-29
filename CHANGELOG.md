@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.1.12] - 2026-12-29
+
+### Fixed / 修正
+
+- 資料夾重複改以目前的大資料夾為範圍（含子資料夾）：一次匯入含多個大資料夾的上層時，播完不會再跳到別的大資料夾；自動接歌、手動上下首與隨機遵守同一範圍。使用說明八語同步更新。
+  Folder repeat now scopes to the current big folder, subfolders included: when a parent containing several big folders was imported at once, playback no longer jumps into another big folder. Auto-advance, manual previous/next and shuffle follow the same range. User guide updated in all 8 languages.
+
 ## [1.1.11] - 2026-12-28
 
 ### Added / 新增
